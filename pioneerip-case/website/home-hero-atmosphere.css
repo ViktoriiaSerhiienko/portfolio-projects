@@ -1,0 +1,33 @@
+/* Alternative background study. Loaded only by atmosphere.html; touches nothing but the background. */
+.home-hero_background{background:#ecf1f8;isolation:isolate;contain:paint}
+.home-hero_atmosphere{position:absolute;inset:-12%;pointer-events:none;will-change:transform;animation:28s ease-in-out infinite}
+/* gaussian-like stops: no visible edge, no blur filter to pay for */
+.home-hero_atmosphere.is-cool{background:
+  radial-gradient(46% 42% at 36% 8%,rgba(200,209,224,.36) 0%,rgba(200,209,224,.29) 22%,rgba(200,209,224,.16) 48%,rgba(200,209,224,.05) 72%,rgba(200,209,224,0) 100%),
+  radial-gradient(40% 46% at 92% 90%,rgba(200,209,224,.34) 0%,rgba(200,209,224,.26) 25%,rgba(200,209,224,.13) 50%,rgba(200,209,224,.04) 75%,rgba(198,208,224,0) 100%),
+  radial-gradient(34% 40% at 72% 42%,rgba(255,255,255,.6) 0%,rgba(255,255,255,.46) 25%,rgba(255,255,255,.23) 50%,rgba(255,255,255,.07) 75%,rgba(255,255,255,0) 100%);animation-name:atmosphere-cool}
+.home-hero_atmosphere.is-blush{background:
+  radial-gradient(64% 35% at 10% 69%,rgba(224,112,138,.6) 0%,rgba(224,112,138,.5) 20%,rgba(226,126,150,.32) 42%,rgba(228,140,162,.15) 64%,rgba(230,150,170,.045) 84%,rgba(230,150,170,0) 100%),
+  radial-gradient(34% 42% at 6% 62%,rgba(222,92,118,.4) 0%,rgba(222,92,118,.31) 25%,rgba(222,92,118,.16) 50%,rgba(222,92,118,.05) 75%,rgba(222,92,118,0) 100%);animation-name:atmosphere-blush}
+.home-hero_atmosphere.is-core{background:
+  radial-gradient(40% 18.5% at 8% 73%,rgba(203,12,54,.84) 0%,rgba(203,12,54,.74) 20%,rgba(203,12,54,.5) 42%,rgba(203,12,54,.23) 64%,rgba(203,12,54,.06) 84%,rgba(203,12,54,0) 100%),
+  radial-gradient(20% 15% at 8% 74%,rgba(160,0,32,.55) 0%,rgba(160,0,32,.42) 25%,rgba(160,0,32,.2) 52%,rgba(160,0,32,.05) 78%,rgba(160,0,32,0) 100%);animation-name:atmosphere-core}
+@keyframes atmosphere-cool{0%,100%{transform:none}50%{transform:translate3d(-1.6%,1.2%,0) scale(1.03)}}
+@keyframes atmosphere-blush{0%,100%{transform:none}35%{transform:translate3d(1.4%,-1%,0) scale(1.025)}70%{transform:translate3d(.4%,1.1%,0) scale(1.01)}}
+@keyframes atmosphere-core{0%,100%{transform:none}30%{transform:translate3d(.9%,.8%,0) scale(1.015)}65%{transform:translate3d(1.8%,-.7%,0) scale(1.03)}}
+/* the accent at 58% of its first strength; grain and drift untouched */
+.home-hero_atmosphere.is-core,.home-hero_atmosphere.is-blush{opacity:.58}
+/* stationary grain: one 220 px tile, painted once */
+.home-hero_grain{position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='2.6 0 0 0 -.48 2.6 0 0 0 -.48 2.6 0 0 0 -.46 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E") 0 0/220px;opacity:.06}
+[data-motion=off] .home-hero_atmosphere{animation-play-state:paused}
+@media (max-width:1199px){
+.home-hero_atmosphere.is-core{background:radial-gradient(52% 14% at 5% 82%,rgba(203,12,54,.8) 0%,rgba(203,12,54,.7) 20%,rgba(203,12,54,.47) 42%,rgba(203,12,54,.21) 64%,rgba(203,12,54,.05) 84%,rgba(203,12,54,0) 100%),radial-gradient(28% 10% at 5% 82.5%,rgba(160,0,32,.5) 0%,rgba(160,0,32,.38) 25%,rgba(160,0,32,.18) 52%,rgba(160,0,32,.045) 78%,rgba(160,0,32,0) 100%)}
+.home-hero_atmosphere.is-blush{background:radial-gradient(84% 28% at 6% 79%,rgba(224,112,138,.6) 0%,rgba(224,112,138,.5) 20%,rgba(226,126,150,.32) 42%,rgba(228,140,162,.15) 64%,rgba(230,150,170,.045) 84%,rgba(230,150,170,0) 100%)}
+}
+/* on phones the product fills the width, so the accent sits lower, where it can be seen */
+@media (max-width:767px){
+.home-hero_atmosphere{animation-duration:30s}
+.home-hero_atmosphere.is-core{background:radial-gradient(44% 13% at 6% 82%,rgba(203,12,54,.78) 0%,rgba(203,12,54,.68) 20%,rgba(203,12,54,.45) 42%,rgba(203,12,54,.2) 64%,rgba(203,12,54,.05) 84%,rgba(203,12,54,0) 100%)}
+.home-hero_atmosphere.is-blush{background:radial-gradient(80% 28% at 6% 78%,rgba(224,112,138,.5) 0%,rgba(224,112,138,.42) 20%,rgba(226,126,150,.27) 42%,rgba(228,140,162,.12) 64%,rgba(230,150,170,.035) 84%,rgba(230,150,170,0) 100%)}
+}
+@media (prefers-reduced-motion:reduce){.home-hero_atmosphere{animation:none;will-change:auto}}

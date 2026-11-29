@@ -1,0 +1,56 @@
+/* FAQ with a founder contact module: compact, stable on the left; the accordion takes the wide column */
+.faq_intro{display:flex;flex-direction:column;align-items:flex-start}
+.faq_side{position:sticky;top:6.5rem;align-self:start}
+.faq_contact{position:relative;margin-top:3.5rem;width:100%;max-width:22rem;padding:2rem 1.75rem 1.75rem;background:radial-gradient(18rem 14rem at 100% 0,rgba(244,157,176,.32),transparent 70%),radial-gradient(20rem 16rem at 0 100%,rgba(190,211,236,.55),transparent 70%),#f1f4fa;
+clip-path:polygon(0 0,calc(100% - 3rem) 0,100% 3rem,100% 100%,0 100%)}
+@supports (clip-path:shape(from 0 0,line to 1px 1px)){.faq_contact{clip-path:shape(from 16px 0, line to calc(100% - 3rem - 10px) 0, curve to calc(100% - 3rem + 7.07px) 7.07px with calc(100% - 3rem) 0, line to calc(100% - 7.07px) calc(3rem - 7.07px), curve to 100% calc(3rem + 10px) with 100% 3rem, line to 100% calc(100% - 16px), curve to calc(100% - 16px) 100% with 100% 100%, line to 16px 100%, curve to 0 calc(100% - 16px) with 0 100%, line to 0 16px, curve to 16px 0 with 0 0, close)}}
+.faq_person{display:flex;align-items:center;gap:1rem}
+.faq_person img{width:4.5rem;height:4.5rem;border-radius:12px;object-fit:cover;object-position:50% 22%;display:block;flex:none}
+.faq_person b{display:block;font-size:1.0625rem;line-height:1.375rem;font-weight:600;color:var(--ink-900)}
+.faq_person span{display:block;font-size:.9375rem;line-height:1.375rem;color:var(--ink-600)}
+.faq_contact h3{margin:1.75rem 0 .5rem;font-size:1.5rem;line-height:1.2;font-weight:500;letter-spacing:-.013em;color:var(--ink-900)}
+.faq_contact p{margin:0;font-size:1rem;line-height:1.5;color:var(--ink-700);text-wrap:pretty}
+.faq_contact .text-link{margin-top:1.5rem}
+@media (max-width:991px){.faq_side{position:static}.faq_contact{max-width:none;margin-top:0}.faq_contact_wrap{grid-column:1/-1;margin-top:3rem}}
+@media (max-width:599px){.faq_contact{padding:1.75rem 1.25rem 1.5rem}}
+/* phones and tablets: the questions first, the person after them */
+@media (max-width:991px){
+.section_home-faq .faq_intro,.section_home-faq .faq_side{display:contents}
+.section_home-faq .faq_spacing>*,.section_home-faq .faq_side>*{grid-column:1/-1}
+.section_home-faq .faq_side>.text-link{justify-self:start}
+.section_home-faq .faq_list{order:1;margin-top:2rem}
+.section_home-faq .faq_contact{order:2;margin-top:3rem}
+}
+
+/* typography and actions */
+.faq_person{gap:1.125rem}
+.faq_person b{font-size:1.125rem;line-height:1.5rem;letter-spacing:-.01em}
+.faq_person span{margin-top:.125rem;font-size:.9375rem;line-height:1.375rem;color:var(--ink-600)}
+.faq_contact h3{margin:2rem 0 .625rem;font-size:1.75rem;line-height:1.1;font-weight:500;letter-spacing:-.02em}
+.faq_contact p{font-size:1.0625rem;line-height:1.5;color:var(--ink-700);max-width:17rem}
+.faq_actions{display:flex;align-items:center;gap:1.5rem;margin-top:1.75rem;padding-top:1.25rem;border-top:1px solid rgba(17,24,39,.1)}
+.faq_actions .text-link{margin:0}
+.faq_in{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;font-size:1.0625rem;font-weight:500;color:var(--ink-900);transition:color .3s}
+.faq_in img{width:1.25rem;height:1.25rem;filter:brightness(0);opacity:.85;transition:opacity .3s}
+.faq_in span{background:linear-gradient(currentColor 0 0) 0 100%/0 1px no-repeat;padding-block:.125rem;transition:background-size .45s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){.faq_in:hover{color:#b00a30}.faq_in:hover span{background-size:100% 1px}}
+.faq_in:focus-visible span{background-size:100% 1px}
+@media (max-width:991px){.faq_contact p{max-width:none}}
+.faq_in img{width:1.75rem;height:1.75rem;margin:-.25rem -.125rem -.25rem -.25rem}
+
+/* the card as a personal note: portrait, one first-person sentence, two quiet actions */
+.faq_contact.is-note{padding:1.75rem 1.75rem 1.25rem;background:#f1f4fa}
+.faq_avatar{display:block;width:4.5rem;height:4.5rem;border-radius:50%;object-fit:cover;object-position:50% 20%}
+.faq_note{margin:1.5rem 0 0!important;max-width:none!important;font-size:1.125rem!important;line-height:1.5!important;color:var(--ink-900)!important;letter-spacing:-.005em;text-wrap:pretty}
+.is-note .faq_actions{margin-top:1.25rem;padding-top:0;border-top:0;gap:1.25rem}
+.is-note .faq_in{width:2.75rem;justify-content:center;margin-left:-.625rem}
+.is-note .faq_in img{width:1.75rem;height:1.75rem;margin:0;opacity:.9}
+@media (hover:hover){.is-note .faq_in:hover img{opacity:1;filter:none}}
+/* portrait back to the rounded square; LinkedIn as a soft white tile */
+.faq_avatar{border-radius:12px}
+.is-note .faq_in{width:2.75rem;height:2.75rem;margin-left:0;border-radius:10px;background:#fff;box-shadow:0 0 0 1px rgba(17,24,39,.06);transition:background-color .3s,box-shadow .3s}
+.is-note .faq_in img{width:1.5rem;height:1.5rem;filter:brightness(0);opacity:.85;transition:filter .3s,opacity .3s}
+@media (hover:hover){.is-note .faq_in:hover{background:#0a66c2;box-shadow:none}.is-note .faq_in:hover img{filter:brightness(0) invert(1);opacity:1}}
+.is-note .faq_in:focus-visible{outline:2px solid var(--ink-900);outline-offset:2px}
+.is-note .faq_in img{width:2.25rem;height:2.25rem}
+.faq_side{position:static!important}

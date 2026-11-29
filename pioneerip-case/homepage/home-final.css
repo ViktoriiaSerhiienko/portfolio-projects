@@ -1,0 +1,56 @@
+/* ===== Final refinements (loaded last) ===== */
+/* 1. Client Perspectives: 30/70, author above, logo below, a hairline between */
+.section_home-voices .vc_stage{background:#ecf1f8!important}
+.section_home-voices .vc_slide{align-items:stretch!important}
+.section_home-voices .vc_by{align-self:stretch!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;padding:3rem 2.5rem 2.75rem 2.75rem!important;border-right:1px solid #cfd8e4!important}
+.section_home-voices .vc_by>div{order:0}
+.section_home-voices .vc_mark,.section_home-voices .vc_mark.is-wide{order:1;margin:auto 0 0!important;padding-top:2rem!important}
+.section_home-voices .vc_mark img{height:2.5rem!important;max-width:11rem;filter:grayscale(1) contrast(1.05);opacity:.85;border-radius:0!important}
+.section_home-voices .vc_mark:not(.is-wide) img{width:2.75rem!important;height:2.75rem!important;border-radius:6px!important}
+.section_home-voices .vc_mark.is-wide img{height:2.375rem!important}
+.section_home-voices .vc_name{font-size:1.4375rem!important;line-height:1.25!important;font-weight:600;letter-spacing:-.015em;color:var(--ink-900)}
+.section_home-voices .vc_role{margin-top:.5rem!important;font-size:1rem!important;line-height:1.5!important;color:var(--ink-600);max-width:17rem;text-wrap:pretty}
+.section_home-voices .vc_quote{padding:3rem 4rem 2.75rem 3rem!important;align-self:start}
+.section_home-voices .vc_quote p{max-width:44rem!important;text-indent:0!important;font-size:1.5rem!important;line-height:1.46!important;font-weight:400;letter-spacing:-.014em}
+@media (max-width:1199px){.section_home-voices .vc_quote p{font-size:1.375rem!important;max-width:none!important}.section_home-voices .vc_quote{padding-left:2.5rem!important;padding-right:2.5rem!important}.section_home-voices .vc_by{padding-inline:2.25rem 2rem!important}}
+@media (max-width:991px){
+.section_home-voices .vc_by{flex-direction:column!important;padding:2rem 1.75rem 1.5rem!important;border-right:0!important;border-bottom:1px solid #cfd8e4!important}
+.section_home-voices .vc_mark,.section_home-voices .vc_mark.is-wide{margin:1.25rem 0 0!important;padding-top:0!important}
+.section_home-voices .vc_quote{padding:1.75rem 1.75rem 2.25rem!important}
+.section_home-voices .vc_quote p{font-size:1.25rem!important;line-height:1.5!important}
+.section_home-voices .vc_name{font-size:1.3125rem!important}
+}
+@media (max-width:599px){.section_home-voices .vc_by{padding-inline:var(--gutter)!important}.section_home-voices .vc_quote{padding-inline:var(--gutter)!important}.section_home-voices .vc_quote p{font-size:1.125rem!important}.section_home-voices .vc_name{font-size:1.25rem!important}}
+
+/* 2. Yulia's card: solid navy, no light */
+.faq_contact.is-note{background:#1b2638!important}
+.faq_contact.is-note .faq_night{display:none!important}
+.is-note .faq_note{color:#fff!important}
+.is-note .faq_actions .text-link_label{color:#d8e0ec}
+@media (hover:hover){.is-note .faq_actions .text-link:hover .text-link_label{color:#fff}}
+
+/* 3. Why PioneerIP: the site's navy as the ground */
+.is-onstage{background:#1b2638!important}
+.onstage_photo::after{background:linear-gradient(rgba(27,38,56,.07) 0 0)!important}
+.is-onstage::before{background:radial-gradient(120% 90% at 62% 40%,transparent 55%,rgba(14,20,32,.5)),linear-gradient(90deg,rgba(14,20,32,.22),transparent 30%)!important}
+.is-onstage::after{background:linear-gradient(rgba(27,38,56,0),rgba(27,38,56,.78) 60%)!important}
+.is-onstage .why_person{bottom:calc(100% + 2rem);display:flex;flex-direction:column;gap:.25rem;padding-left:1rem;border-left:2px solid #ff8fa8;font-size:1rem;line-height:1.4rem;color:#d8e0ec;text-shadow:0 1px 16px rgba(14,20,32,.95)}
+.is-onstage .why_person b{font-size:1.25rem;line-height:1.5rem;font-weight:600;color:#fff;margin:0}
+.is-onstage .why_proof strong{font-size:1.125rem!important;line-height:1.5rem!important;color:#fff!important}
+.is-onstage .why_proof p{font-size:.9375rem!important;line-height:1.45rem!important;color:#d8e0ec!important}
+.is-onstage .why_src{color:#b4c0d3!important}
+.is-onstage .why_person{padding-left:0!important;border-left:0!important}
+
+/* Request a Demo: no top hairline; the form and the label start one section-step (96 / 72px) below the edge */
+.cta_axis.is-top{display:none!important}
+.cta_copy::before{top:0!important}
+@media (min-width:992px){
+.section_home-cta .cta_spacing{padding-top:0!important}
+.section_home-cta .cta_form{margin-top:var(--sy,6rem)!important}
+.section_home-cta .cta_copy{padding-top:var(--sy,6rem)!important}
+}
+@media (max-width:991px){.section_home-cta .cta_spacing{padding-top:var(--sy,4.5rem)!important}}
+/* quieter column lines in the light sections; none on the walkthrough panel */
+.home-hero_background-grid i,.home-hero_background-grid i:last-child{border-color:rgba(255,255,255,.4)!important}
+.home-solutions_lines i,.home-audience_lines i,.home-insights_lines i{border-color:rgba(255,255,255,.68)!important}
+.walk-a_stage{background-image:none!important}

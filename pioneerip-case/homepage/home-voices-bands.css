@@ -1,0 +1,35 @@
+/* Client Perspectives: framed by the night of Why. The sheared step above, a mirrored step below that hands over to Insights */
+.section_home-voices.is-carousel{--step:3.5rem;--p:calc(50% + min(4.1667vw,62px));padding-bottom:var(--step);isolation:isolate}
+.section_home-voices.is-carousel::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--step);z-index:0;pointer-events:none;
+background:radial-gradient(22rem 6rem at var(--p) 100%,rgba(203,12,54,.42),transparent 70%),#1d3656;
+clip-path:polygon(0 0,var(--p) 0,calc(var(--p) + var(--step)) 100%,0 100%)}
+@supports (clip-path:shape(from 0 0,line to 1px 1px)){.section_home-voices.is-carousel::after{clip-path:shape(from 0 0, line to calc(var(--p) - 10px) 0, curve to calc(var(--p) + 7.07px) 7.07px with var(--p) 0, line to calc(var(--p) + var(--step) - 7.07px) calc(100% - 7.07px), curve to calc(var(--p) + var(--step) + 10px) 100% with calc(var(--p) + var(--step)) 100%, line to 0 100%, close)}}
+/* the white sits on the sheared step above */
+.section_home-voices.is-carousel .home-voices_spacing{padding-bottom:calc(var(--sy,6rem) - 1rem)!important}
+/* one quiet identity detail: the progress sits on a hairline that ends in the red notch of the quote column */
+.vc_bar{border-top-color:#dfe5ee}
+@media (max-width:767px){.section_home-voices.is-carousel{--step:2rem;--p:36%}}
+@media (prefers-reduced-transparency:reduce){.section_home-voices.is-carousel::after{background:#1d3656}}
+/* the step below is Insights' own grey rising into the white, no navy and no light */
+.section_home-voices.is-carousel::after{background:#eff2f6}
+/* the step belongs to Insights: its own grey, column lines and image rise into the white */
+.section_home-voices.is-carousel::after{display:none}
+.section_home-voices.is-carousel{padding-bottom:0}
+.section_home-insights{--step:3.5rem;--p:calc(50% + min(4.1667vw,62px));position:relative;z-index:3;margin-top:calc(-1*var(--step));
+clip-path:polygon(0 0,var(--p) 0,calc(var(--p) + var(--step)) var(--step),100% var(--step),100% 100%,0 100%)}
+.section_home-insights>.padding-global{padding-top:var(--step)}
+@supports (clip-path:shape(from 0 0,line to 1px 1px)){.section_home-insights{clip-path:shape(from 0 0, line to calc(var(--p) - 10px) 0, curve to calc(var(--p) + 7.07px) 7.07px with var(--p) 0, line to calc(var(--p) + var(--step) - 7.07px) calc(var(--step) - 7.07px), curve to calc(var(--p) + var(--step) + 10px) var(--step) with calc(var(--p) + var(--step)) var(--step), line to 100% var(--step), line to 100% 100%, line to 0 100%, close)}}
+.section_home-voices.is-carousel .home-voices_spacing{padding-bottom:calc(var(--sy,6rem) + 3.5rem)!important}
+@media (max-width:767px){.section_home-insights{--step:2rem;--p:36%}.section_home-voices.is-carousel .home-voices_spacing{padding-bottom:calc(var(--sy,4.5rem) + 2rem)!important}}
+@media (max-width:991px){.section_home-insights .essay_image{transform:translateY(var(--step))}}
+.section_home-voices.is-carousel{background:#fff!important}
+/* the source note sits under the claim it supports */
+.why_note.is-inline{margin:.5rem 0 0;font-size:.8125rem;line-height:1.25rem;color:#c9d3e3}
+.why_proof:has(.why_note.is-inline){justify-content:flex-start;gap:0}
+.why_src{display:block;margin-top:.375rem;font-size:.75rem;line-height:1.05rem;color:#9fb0c9;max-width:16rem}
+/* Insights' step mirrored: low on the left, rising to full height on the right */
+.section_home-insights{--q:calc(100% - var(--p));clip-path:polygon(0 var(--step),calc(var(--q) - var(--step)) var(--step),var(--q) 0,100% 0,100% 100%,0 100%)}
+@supports (clip-path:shape(from 0 0,line to 1px 1px)){.section_home-insights{clip-path:shape(from 0 var(--step), line to calc(var(--q) - var(--step) - 10px) var(--step), curve to calc(var(--q) - var(--step) + 7.07px) calc(var(--step) - 7.07px) with calc(var(--q) - var(--step)) var(--step), line to calc(var(--q) - 7.07px) 7.07px, curve to calc(var(--q) + 10px) 0 with var(--q) 0, line to 100% 0, line to 100% 100%, line to 0 100%, close)}}
+/* measured to the flat edge of Insights: the raised part of its step reaches into this padding, like the other tabs */
+.section_home-voices.is-carousel .home-voices_spacing{padding-bottom:var(--sy,6rem)!important}
+@media (max-width:767px){.section_home-voices.is-carousel .home-voices_spacing{padding-bottom:var(--sy,4.5rem)!important}}

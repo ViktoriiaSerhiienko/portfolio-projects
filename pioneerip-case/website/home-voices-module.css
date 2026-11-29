@@ -1,0 +1,39 @@
+/* Client Perspectives as an editorial module: light blue plate with the signature cut, quote mark and author on the left, the text on the right */
+.vc{border-top:0;margin-top:2.75rem}
+.vc::before{display:none}
+.vc_stage{position:relative;background:#edf1f8;border-radius:12px}
+@supports (clip-path:shape(from 0 0,line to 1px 1px)){.vc_stage{border-radius:0;clip-path:shape(from 12px 0, line to calc(100% - 4rem - 10px) 0, curve to calc(100% - 4rem + 7.07px) 7.07px with calc(100% - 4rem) 0, line to calc(100% - 7.07px) calc(4rem - 7.07px), curve to 100% calc(4rem + 10px) with 100% 4rem, line to 100% calc(100% - 12px), curve to calc(100% - 12px) 100% with 100% 100%, line to 12px 100%, curve to 0 calc(100% - 12px) with 0 100%, line to 0 12px, curve to 12px 0 with 0 0, close)}}
+.vc_slide{padding:0;align-items:stretch}
+.vc_by{grid-column:1/span 3;grid-row:1;justify-content:flex-end;gap:.875rem;padding:6.5rem 2rem 2.75rem 2.5rem;border-right:1px solid #d3dbe8;position:relative}
+@media (max-width:1359px){.vc_by{grid-column:1/span 4}}
+.vc_by::before{content:"\201C";position:absolute;left:2.25rem;top:1.25rem;font-size:7rem;line-height:1;font-weight:600;color:var(--red-600);letter-spacing:-.05em}
+.vc_mark{width:3.25rem;height:3.25rem}
+.vc_mark.is-wide{width:8.5rem;height:2.75rem}
+.vc_name{font-size:1.125rem}
+.vc_quote{grid-column:4/-1;grid-row:1;align-self:center;max-width:44rem;padding:3.25rem 5rem 3.25rem 3rem}
+@media (max-width:1359px){.vc_quote{grid-column:5/-1}}
+.vc_quote p{font-size:1.5rem;line-height:1.5}
+/* the opening mark lives in the plate, not in the text */
+.vc_quote p::first-letter{}
+.vc_bar{display:flex!important;align-items:center;justify-content:space-between;padding-top:1.25rem;border-top:0}
+.vc_ctrl{display:flex;align-items:center;gap:1.5rem}
+.vc_count{order:0}
+.vc_arrows{display:flex;gap:.25rem;margin-right:-.75rem}
+.vc_arrows button{width:2.75rem;height:2.75rem;display:grid;place-items:center;border:0;padding:0;border-radius:50%;background:none;color:var(--red-600);cursor:pointer;transition:background-color .3s}
+.vc_arrows button:hover{background:#eef2f8}.vc_arrows svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4}
+.vc_dots{flex:none;display:flex}
+.vc_dots button{width:1.875rem;height:2.75rem;padding:0;border:0;border-radius:0;cursor:pointer;background:linear-gradient(#c8d1de 0 0) 50% 50%/1.375rem 2px no-repeat!important}
+.vc_dots button[aria-current=true]{background:linear-gradient(var(--red-600) 0 0) 50% 50%/1.375rem 2px no-repeat!important}
+.vc_slide.is-active .vc_quote p{animation-duration:.5s}
+@media (max-width:991px){
+.vc_slide{display:flex;flex-direction:column}.vc_slide:not(.is-active){display:none}
+.vc_by{order:2;flex-direction:row;align-items:center;justify-content:flex-start;padding:1.25rem 1.5rem 1.5rem;border-right:0;border-top:1px solid #d3dbe8}
+.vc_by::before{display:none}
+.vc_quote{order:1;padding:4.5rem 1.5rem 1.75rem;position:relative;max-width:none}
+.vc_quote::before{content:"\201C";position:absolute;left:1.25rem;top:.5rem;font-size:5rem;line-height:1;font-weight:600;color:var(--red-600)}
+.vc_quote p{font-size:1.25rem}
+}
+@media (max-width:599px){.vc_stage{margin-inline:calc(var(--gutter)*-1)}.vc_quote{padding-inline:var(--gutter)}.vc_quote::before{left:calc(var(--gutter) - .25rem)}.vc_by{padding-inline:var(--gutter)}.vc_quote p{font-size:1.125rem}.vc_dots button{width:1.125rem;background-size:.75rem 2px!important}.vc_ctrl{gap:.75rem}}
+.vc_quote{align-self:start;padding-top:3.5rem}
+.vc_by::before{font-size:10rem;top:.5rem;left:2rem;line-height:.9}
+@media (max-width:991px){.vc_quote{padding-top:5.5rem}.vc_quote::before{font-size:7rem;top:.25rem}}

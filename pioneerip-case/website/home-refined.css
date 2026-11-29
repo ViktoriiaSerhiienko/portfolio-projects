@@ -1,0 +1,96 @@
+/* ===== Final refinement pass (loaded last) ===== */
+
+/* ---- 1. Client Perspectives: one clean editorial module ---- */
+.section_home-voices .vc_stage{background:#eef2f8}
+.section_home-voices .vc_stage::before,.section_home-voices .vc_stage::after{display:none!important}
+.section_home-voices .vc_slide{align-items:start}
+/* identity block: logo, name, title, one unit at the top of the left column */
+.section_home-voices .vc_by{justify-content:flex-start!important;gap:0!important;padding:3rem 2rem 3rem 2.75rem!important;border-right:0!important;align-self:start}
+.section_home-voices .vc_by::before{display:none!important}
+.section_home-voices .vc_by>div{display:block}
+.section_home-voices .vc_mark,.section_home-voices .vc_mark.is-wide{order:-1;display:block!important;width:auto!important;height:auto!important;margin:0 0 1.25rem!important;padding:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+.section_home-voices .vc_mark img{display:block;position:static!important;width:auto!important;height:2rem!important;max-width:8.5rem;object-fit:contain!important;object-position:0 50%;border-radius:4px;filter:grayscale(1) contrast(1.05)}
+.section_home-voices .vc_mark.is-wide img{height:1.75rem!important;border-radius:0}
+.section_home-voices .vc_name{margin:0;font-size:1.125rem!important;line-height:1.4!important;font-weight:600;letter-spacing:-.008em;color:var(--ink-900)}
+.section_home-voices .vc_role{margin:.25rem 0 0!important;font-size:.9375rem!important;line-height:1.45!important;color:var(--ink-600);max-width:15rem;text-wrap:balance}
+/* a short red rule ties the author to the quote */
+.section_home-voices .vc_by>div::after{content:"";display:block;width:2rem;height:2px;margin-top:1.5rem;background:var(--red-600)}
+/* the quote: larger, lighter, a calm measure */
+.section_home-voices .vc_quote{padding:2.875rem 4.5rem 3rem 0!important;align-self:start}
+.section_home-voices .vc_quote p{max-width:41rem;font-size:1.625rem!important;line-height:1.46!important;font-weight:400;letter-spacing:-.016em;color:var(--ink-900);text-wrap:pretty;hanging-punctuation:first}
+.section_home-voices .vc_quote .visually-hidden{position:static!important;width:auto!important;height:auto!important;margin:0!important;clip:auto!important;clip-path:none!important;overflow:visible!important;white-space:normal!important}
+@media (min-width:1200px){.section_home-voices .vc_quote p{text-indent:-.42em}}
+@media (max-width:1199px){.section_home-voices .vc_quote p{font-size:1.4375rem!important}}
+@media (max-width:991px){
+.section_home-voices .vc_slide{display:flex!important;flex-direction:column}.section_home-voices .vc_slide:not(.is-active){display:none!important}
+.section_home-voices .vc_by{order:0!important;flex-direction:column!important;align-items:flex-start!important;padding:2rem 1.75rem 0!important;border:0!important}
+.section_home-voices .vc_quote{order:1!important;padding:1.5rem 1.75rem 2.25rem!important}.section_home-voices .vc_quote::before{display:none!important}
+.section_home-voices .vc_quote p{font-size:1.25rem!important;line-height:1.5!important}
+.section_home-voices .vc_by>div::after{margin-top:1.25rem}
+}
+@media (max-width:599px){.section_home-voices .vc_by{padding-inline:var(--gutter)!important}.section_home-voices .vc_quote{padding-inline:var(--gutter)!important}.section_home-voices .vc_quote p{font-size:1.125rem!important}}
+
+/* ---- 2. Yulia's card: Edge, night ---- */
+.faq_contact.is-note{background:#111929;isolation:isolate;overflow:hidden}
+.faq_night{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:none;pointer-events:none}
+[data-optics=on] .faq_night{display:block}
+html:not([data-optics=on]) .faq_contact.is-note{background:radial-gradient(10rem 9rem at 100% 0,rgba(203,12,54,.7),transparent 70%),#111929}
+.is-note .faq_avatar{width:5.1875rem;height:5.1875rem}
+.is-note .faq_note{color:#fff!important}
+.is-note .faq_actions .text-link,.is-note .faq_actions .text-link_label{color:#fff}
+.is-note .faq_actions .text-link_icon svg{color:#ff9db2}
+.is-note .faq_in{background:none!important;box-shadow:none!important;width:2.75rem;margin-left:-.5rem}
+.is-note .faq_in img{filter:brightness(0) invert(1)!important;opacity:.92}
+@media (hover:hover){.is-note .faq_in:hover{background:none!important}.is-note .faq_in:hover img{opacity:1}.is-note .faq_actions .text-link:hover .text-link_label{color:#fff}}
+.is-note :focus-visible{outline-color:#fff!important}
+
+/* ---- 5. Why PioneerIP: a readable lower row and a quiet identity block ---- */
+.is-onstage .why_person{font-size:.9375rem;line-height:1.35rem;color:#d6deea;text-shadow:0 1px 14px rgba(17,25,41,.85)}
+.is-onstage .why_person b{font-size:1.0625rem;line-height:1.4rem;font-weight:600;letter-spacing:-.005em;color:#fff;margin-bottom:.125rem}
+.is-onstage .onstage_base{margin-top:4.5rem;column-gap:0}
+.is-onstage .why_proof{padding-top:1.25rem}
+.is-onstage .why_proof strong{font-size:1.0625rem!important;line-height:1.45rem!important;font-weight:500;letter-spacing:-.006em;color:#fff!important;margin-bottom:.375rem}
+.is-onstage .why_proof p{font-size:.9375rem!important;line-height:1.4rem!important;color:#d0d9e7!important}
+.is-onstage .why_src{margin-top:.625rem;font-size:.8125rem;line-height:1.15rem;color:#aebbd0;max-width:15rem}
+.is-onstage{--line:rgba(255,255,255,.28)}
+
+/* ---- 6. Final CTA: a straight edge from FAQ ---- */
+.end_scene{margin-top:0!important;padding-top:0!important;clip-path:none!important}
+.faq_spacing{padding-bottom:var(--sy,6rem)!important}
+.section_home-voices .vc_mark{text-align:left;justify-items:start!important;place-items:start!important}
+.section_home-voices .vc_mark img{margin:0!important}
+.section_home-voices .vc_mark:not(.is-wide) img{height:2.25rem!important;width:2.25rem!important;object-fit:cover!important;border-radius:6px}
+@media (min-width:1200px){.section_home-voices .vc_quote p{max-width:45rem}}
+
+/* ---- 3. Who We Help: a little more air between the audience groups on wide screens ---- */
+@media (min-width:1360px){.wg .audience_item{padding:1.625rem 0 1.75rem}}
+
+/* ===== Final refinement, round 2 ===== */
+/* Client Perspectives: stronger author, wider calmer measure, tighter module */
+.section_home-voices .vc_by>div::after{display:none!important}
+.section_home-voices .vc_by{padding:2.75rem 2rem 2.5rem 2.75rem!important}
+.section_home-voices .vc_mark,.section_home-voices .vc_mark.is-wide{margin:0 0 1.5rem!important}
+.section_home-voices .vc_mark img{height:2.75rem!important;max-width:10.5rem;filter:grayscale(1) contrast(1.05)}
+.section_home-voices .vc_mark:not(.is-wide) img{width:2.75rem!important;height:2.75rem!important}
+.section_home-voices .vc_mark.is-wide img{height:2.25rem!important}
+.section_home-voices .vc_name{font-size:1.5rem!important;line-height:1.2!important;font-weight:600;letter-spacing:-.02em}
+.section_home-voices .vc_role{margin-top:.5rem!important;font-size:1rem!important;line-height:1.45!important;color:var(--ink-600);max-width:16rem}
+.section_home-voices .vc_quote{max-width:none!important;padding:2.625rem 3.5rem 2.75rem 0!important}
+.section_home-voices .vc_quote p{max-width:47rem!important;font-size:1.625rem!important;line-height:1.42!important;letter-spacing:-.017em}
+@media (max-width:1199px){.section_home-voices .vc_quote p{font-size:1.4375rem!important;max-width:none!important}.section_home-voices .vc_name{font-size:1.3125rem!important}}
+@media (max-width:991px){.section_home-voices .vc_by{padding:2rem 1.75rem 0!important}.section_home-voices .vc_quote{padding:1.25rem 1.75rem 2.25rem!important}.section_home-voices .vc_quote p{font-size:1.25rem!important;line-height:1.5!important}.section_home-voices .vc_mark,.section_home-voices .vc_mark.is-wide{margin-bottom:1.125rem!important}}
+@media (max-width:599px){.section_home-voices .vc_by{padding-inline:var(--gutter)!important}.section_home-voices .vc_quote{padding-inline:var(--gutter)!important}.section_home-voices .vc_quote p{font-size:1.125rem!important}.section_home-voices .vc_name{font-size:1.25rem!important}}
+
+/* Why PioneerIP: the credibility row and Yulia's identity */
+.is-onstage .why_badge{width:3.75rem;height:3.75rem;border-radius:.75rem}.is-onstage .why_badge img{width:3.25rem}
+.is-onstage .onstage_base>:nth-child(1){gap:1rem}
+.is-onstage .why_proof strong{font-size:1.125rem!important;line-height:1.5rem!important;margin-bottom:.375rem}
+.is-onstage .why_proof p{font-size:.9375rem!important;line-height:1.4rem!important;color:#dbe3ee!important}
+.is-onstage .why_src{color:#b8c4d6}
+.is-onstage .why_person{bottom:calc(100% + 1.75rem);font-size:1rem;line-height:1.4rem;color:#e6ecf4;text-shadow:0 1px 16px rgba(17,25,41,.95),0 0 2px rgba(17,25,41,.6)}
+.is-onstage .why_person b{font-size:1.25rem;line-height:1.6rem;margin-bottom:.125rem}
+
+/* consistency: large surfaces use 16px corners */
+.walk-a_stage{border-radius:16px}
+.vc_count{white-space:nowrap}
+@media (max-width:359px){.vc_ctrl{gap:.5rem!important}.vc_dots button,.vc_dots button[aria-current=true]{width:.875rem!important;background-size:.5rem 2px!important}}

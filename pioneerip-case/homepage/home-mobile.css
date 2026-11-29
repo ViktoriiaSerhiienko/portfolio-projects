@@ -1,0 +1,94 @@
+/* PioneerIP — mobile refinement layer (≤599px only).
+   One type scale and one rhythm for every section, lighter numbers, calmer cards.
+   Desktop and tablet are untouched. */
+@media (max-width: 599px) {
+  /* ---------- type scale ----------
+     H2 30 · card title 22 · item title 19 · lead 17 · body 15.5 · meta 13 */
+  html body .home-hero_description { font-size: 17px; line-height: 1.5; }
+  html body .home-walkthrough_intro,
+  html body .audience_text,
+  html body .cta_text,
+  html body .faq_note { font-size: 16px; line-height: 1.55; }
+
+  html body .solutions_text,
+  html body .home-outcomes_text,
+  html body .case_text,
+  html body .insight_text,
+  html body .walk-a_text,
+  html body .section_home-why li p,
+  html body .section_home-faq .faq_item p { font-size: 15.5px; line-height: 1.55; }
+
+  html body .walk-a_title { font-size: 24px; line-height: 1.12; }
+  html body .case_title { font-size: 21px; line-height: 1.22; }
+  html body .insight_title { font-size: 20px; line-height: 1.25; }
+  html body .insight:first-child .insight_title { font-size: 22px; }
+  html body .audience_question,
+  html body .section_home-outcomes .figure_item h3,
+  html body .section_home-why li h3 { font-size: 19px; line-height: 1.28; }
+  html body .figure_statement { font-size: 18px; line-height: 1.35; margin-top: 18px; }
+
+  /* the big numbers stay proud but no longer shout */
+  html body .figure_number { font-size: 76px; line-height: .9; }
+  html body .case_big { font-size: 104px; line-height: .86; }
+  html body .section_home-cta .end_heading { font-size: 34px; line-height: 1.04; }
+  html body .vc_name { font-size: 18px; line-height: 1.3; }
+  html body .vc_role { font-size: 14px; line-height: 1.4; margin-top: 2px; }
+
+  /* ---------- rhythm: heading → content is always 24px ---------- */
+  html body .home-walkthrough_intro { margin-top: 20px; }
+  html body .home-cases_heading + .text-link,
+  html body .section_home-cases .text-link { margin-top: 20px; }
+  html body .home-outcomes_heading { margin-bottom: 24px; }
+
+  /* ---------- hero: a breath under the header ---------- */
+  html body .home-hero_eyebrow { margin-top: 8px; }
+  html body .home-hero_heading { margin-top: 12px; }
+  html body .home-hero_description { margin-top: 18px; }
+
+  /* ---------- case card: three rows of dots are enough to read the ratio ---------- */
+  html body .case .field_main { gap: 20px; }
+  html body .case .field_main > div:nth-child(2) { max-height: 112px; overflow: hidden; }
+
+  /* ---------- voices: logo, name and role on one compact row above the quote (the card's cut stays clear) ---------- */
+  html body .section_home-voices .vc_slide { gap: 0 !important; }
+  html body .section_home-voices .vc_by { flex-direction: row !important; align-items: center !important; justify-content: flex-start !important; gap: 14px !important; padding: 20px var(--gutter, 20px) 18px !important; }
+  html body .section_home-voices .vc_by > div { order: 0; }
+  html body .section_home-voices .vc_mark { order: -1; margin: 0 !important; flex: none; }
+  html body .section_home-voices .vc_quote { padding: 24px var(--gutter, 20px) 28px !important; }
+  html body .vc_quote p { font-size: 17px; line-height: 1.55; }
+}
+
+/* ---------- mobile first screen (≤599px) ----------
+   Header: logo + menu; the compact Demo button joins the header only after the hero CTA has scrolled away.
+   Hero: buttons keep their natural size; the product scene becomes one calm card that reads as a story:
+   matched product → claim element → reasoning → evidence. */
+@media (max-width: 599px) {
+  html body .navbar_actions .button.is-small { opacity: 0; visibility: hidden; transform: translateY(-4px); pointer-events: none; transition: opacity .3s ease, transform .3s ease, visibility 0s .3s; }
+  html body .navbar_component.is-cta-on .navbar_actions .button.is-small { opacity: 1; visibility: visible; transform: none; pointer-events: auto; transition: opacity .3s ease, transform .3s ease, visibility 0s; }
+
+  html body .section_home-hero .home-hero_animation-bar { display: none !important; }
+  html body .home-hero_scene .scene_nav,
+  html body .home-hero_scene .scene_row .home-hero_score,
+  html body .home-hero_scene .scene_claim .home-hero_rating,
+  html body .home-hero_scene .scene_layer.is-source,
+  html body .home-hero_scene .scene_panel:not(.scene_evidence),
+  html body .home-hero_scene .scene_sources li:not(:first-child) { display: none !important; }
+  html body .home-hero_scene .scene_layer.is-analysis,
+  html body .home-hero_scene .scene_panel.scene_evidence,
+  html body .home-hero_scene .scene_row,
+  html body .home-hero_scene .scene_card { opacity: 1 !important; visibility: visible !important; transform: none !important; }
+  html body .home-hero_scene .scene_stage,
+  html body .home-hero_scene .scene_card,
+  html body .home-hero_scene .scene_panels,
+  html body .home-hero_scene .scene_layer { height: auto !important; min-height: 0 !important; }
+  html body .home-hero_scene .scene_mark i,
+  html body .home-hero_scene .scene_source { opacity: 1 !important; transform: none !important; visibility: visible !important; }
+  html body .home-hero_scene .scene_mark i { background-color: #fcdce4 !important; }
+  html body .home-hero_scene .scene_sources { grid-template-columns: 1fr !important; }
+  html body .home-hero_scene .scene_source { justify-self: start; }
+  html body .home-hero_product,
+  html body .home-hero_product-frame { height: auto !important; min-height: 0 !important; }
+}
+@media (max-width: 599px) and (prefers-reduced-motion: reduce) {
+  html body .navbar_actions .button.is-small { transition: none; }
+}

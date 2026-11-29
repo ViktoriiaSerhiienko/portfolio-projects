@@ -1,0 +1,5 @@
+/* announcement: dark brand navy, warmed by the same red light on one side */
+.navbar_banner{background:linear-gradient(90deg,#1b2638 0%,#22304a 46%,#3b2c44 74%,#1f2b41 100%)}
+.navbar_banner-text{color:#eef3fa}.navbar_banner-text strong{color:#fff}
+.navbar_banner .text-link,.navbar_banner .text-link .text-link_icon svg{color:#ffd0dc}
+.navbar_banner :focus-visible{outline-color:#fff}

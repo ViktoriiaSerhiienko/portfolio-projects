@@ -1,0 +1,117 @@
+/* FAQ, CTA and footer, identity "In focus". Loaded after home-end.css. */
+/* white sections carry no column lines */
+.home-walkthrough_lines,.home-outcomes_lines,.home-cases_lines,.home-voices_lines,.section_home-faq .end_lines{display:none!important}
+.end_optic{position:absolute;inset:0;width:100%;height:100%;display:none;pointer-events:none}
+[data-optics=on] .end_optic{display:block}
+
+/* faq keeps its approved layout; only room for the notch below */
+.faq_spacing{padding-bottom:8rem}
+
+/* ---- cta and footer: one night scene under one light ---- */
+.end_scene{--notch:3rem;--a:calc(50% - min(16.66667vw,250px));--b:calc(50% + min(16.66667vw,250px));position:relative;isolation:isolate;overflow:hidden;background:#111929;color:#fff;margin-top:calc(-1*var(--notch));padding-top:var(--notch);
+clip-path:polygon(0 var(--notch),calc(var(--a) - var(--notch)) var(--notch),var(--a) 0,var(--b) 0,calc(var(--b) + var(--notch)) var(--notch),100% var(--notch),100% 100%,0 100%)}
+html:not([data-optics=on]) .end_scene{background:radial-gradient(50rem 34rem at 82% 18%,rgba(203,12,54,.55),transparent 70%),linear-gradient(#111929,#1f3a5c 60%,#14203a)}
+.end_scene>.end_optic{z-index:-1}
+.section_home-cta,.footer_component{background:none;overflow:visible;--rule:rgba(255,255,255,0)}
+.section_home-cta .end_lines,.footer_component .end_lines{display:none}
+.cta_spacing{padding-block:6.5rem 7rem;row-gap:0}
+.cta_copy{grid-column:1/span calc(var(--n) - 5);padding:0}
+.cta_copy .end_heading{font-size:clamp(3.75rem,5.6vw,5.5rem);line-height:.98;letter-spacing:-.022em;text-wrap:initial;max-width:7em}
+.cta_text{margin-top:2rem;max-width:23rem;font-size:1.25rem;color:#e6ecf5}
+.cta_light{grid-column:calc(var(--n) - 4)/-1;grid-row:1/span 2}
+/* the form: hairlines, labels that step aside, one slim button */
+.cta_form,.cta_form::before{all:unset}.cta_form::before{display:none!important}
+.cta_form{grid-column:1/span calc(var(--n) - 5);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.75rem 1.5rem;margin-top:3rem;padding-right:1.5rem;color:#fff}
+.cta_field{position:relative;display:block;margin:0}
+.cta_field:nth-of-type(3){grid-column:1}
+.cta_field span{position:absolute;left:0;top:1.375rem;font-size:1.125rem;line-height:1.5rem;font-weight:400;color:#d5deec;transform-origin:0 0;transition:transform .35s cubic-bezier(.22,1,.36,1),color .3s;pointer-events:none}
+.cta_field input:focus+span,.cta_field input:not(:placeholder-shown)+span,.cta_field input:-webkit-autofill+span{transform:translateY(-1.375rem) scale(.8125)}
+.cta_field input,.cta_field input:focus{height:3.5rem;margin:0;padding:.875rem 0 0;border:0;border-radius:0;background:linear-gradient(#fff 0 0) 0 100%/0 1px no-repeat,linear-gradient(rgba(255,255,255,.5) 0 0) 0 100%/100% 1px no-repeat;box-shadow:none;outline:0;color:#fff;font-size:1.25rem;letter-spacing:-.01em;caret-color:#ff8aa3;transition:background-size .6s cubic-bezier(.22,1,.36,1)}
+.cta_field input:focus{background-size:100% 1px,100% 1px}
+.cta_field input:focus-visible{box-shadow:0 1px 0 #fff}
+.cta_field input:user-invalid{background:linear-gradient(#ff9db2 0 0) 0 100%/100% 1px no-repeat}
+.cta_field input:-webkit-autofill{-webkit-text-fill-color:#fff;transition:background-color 99999s}
+.cta_form .button{align-self:end;justify-self:start;width:auto;height:3.25rem;margin:0;padding-inline:2rem;font-size:1rem}
+.cta_status{grid-column:1/-1;margin:0;color:#ffd0dc}
+.cta_note{grid-column:1/-1;margin:0;max-width:33rem;font-size:.8125rem;color:#c3cfe1}
+.cta_mail{margin-top:1rem}
+.section_home-cta :focus-visible,.footer_component :focus-visible{outline-color:#fff}
+/* footer on the same ground */
+.footer_component{color:#fff}
+.footer_spacing{padding-top:3.5rem}
+.footer_spacing>.end_grid{padding-top:3.5rem;border-top:1px solid rgba(255,255,255,.2)}
+.footer_brand p,.footer_group a{color:#d0daea}.footer_mail{color:#ffd0dc}
+.footer_group a:hover,.footer_mail:hover{color:#fff}
+.footer_base{border-top-color:rgba(255,255,255,.2);color:#d0daea}
+.footer_social img{filter:brightness(0) invert(1)}
+
+@media (max-width:1199px){.cta_spacing{padding-block:clamp(4rem,8vw,5.5rem) 5rem}.cta_copy,.cta_form{grid-column:1/span 7}.cta_light{grid-column:8/-1}.cta_copy .end_heading{font-size:clamp(2.5rem,6vw,4.25rem)}}
+@media (max-width:991px){
+
+.cta_copy,.cta_light,.cta_form{grid-column:1/-1}.cta_light{grid-row:2;height:26rem}.cta_form{grid-row:3;margin-top:1rem;padding-right:0}.cta_copy .end_heading{font-size:clamp(2.5rem,9.4vw,4.25rem)}}
+@media (max-width:767px){.end_scene{--notch:1.75rem;--a:25%;--b:75%}.cta_text{font-size:1.125rem;margin-top:1.25rem}.cta_light{height:21rem}.footer_spacing{padding-top:1rem}}
+@media (max-width:599px){.cta_form{grid-template-columns:1fr;gap:1.25rem;padding:1rem 0 0}.cta_form .button{width:100%;margin-top:1rem}}
+@media (prefers-reduced-motion:reduce){.cta_field span,.cta_field input{transition:none}}
+
+/* form to the right of the copy, on a pane of dark glass; the light moves behind it */
+.cta_spacing{align-items:center}
+@media (min-width:992px){
+.cta_copy{grid-column:1/span calc(var(--n) - 5);grid-row:1}
+.cta_light{display:block;grid-column:calc(var(--n) - 4)/-1;grid-row:1;align-self:stretch}
+.cta_form{grid-column:calc(var(--n) - 3)/-1;grid-row:1;grid-template-columns:1fr;gap:1.5rem;margin:0;padding:2.75rem 2.5rem 2.25rem}
+}
+@media (min-width:992px) and (max-width:1199px){.cta_copy{grid-column:1/span 6}.cta_form{grid-column:7/-1}}
+.cta_form{position:relative;border-radius:1.5rem;background:linear-gradient(155deg,rgba(17,25,41,.62),rgba(17,25,41,.78));-webkit-backdrop-filter:blur(26px) saturate(1.25);backdrop-filter:blur(26px) saturate(1.25);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 40px 80px -40px rgba(4,8,18,.8)}
+.cta_form .button{justify-self:stretch;width:auto;margin-top:.75rem}
+.cta_form .cta_note{max-width:none}
+@media (max-width:991px){.cta_form{margin-top:0;padding:2rem 1.75rem 1.75rem;grid-template-columns:1fr}.cta_light{height:12rem!important;margin:0}}
+@media (max-width:599px){.cta_form{padding:1.75rem 1.25rem 1.5rem;margin-inline:-.375rem}.cta_light{height:9rem!important}}
+@media (prefers-reduced-transparency:reduce){.cta_form{background:#16213a;-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* ---- light version: CTA and footer on light grey ---- */
+.end_scene{background:#eff1f4;color:var(--ink-900)}
+html:not([data-optics=on]) .end_scene{background:radial-gradient(50rem 34rem at 82% 18%,rgba(203,12,54,.4),transparent 70%),#eff1f4}
+.section_home-cta,.cta_form,.footer_component{color:var(--ink-900)}
+.cta_text{color:var(--ink-800)}.cta_mail,.cta_mail a{color:var(--ink-900)}
+.cta_form{background:linear-gradient(155deg,rgba(255,255,255,.74),rgba(255,255,255,.88));box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 30px 70px -34px rgba(27,43,75,.34)}
+.cta_field span{color:var(--ink-700)}
+.cta_field input,.cta_field input:focus{color:var(--ink-900);caret-color:var(--red-600);background:linear-gradient(var(--red-600) 0 0) 0 100%/0 1px no-repeat,linear-gradient(#6f7c92 0 0) 0 100%/100% 1px no-repeat}
+.cta_field input:focus{background-size:100% 1px,100% 1px}.cta_field input:focus-visible{box-shadow:0 1px 0 var(--red-600)}
+.cta_field input:user-invalid{background:linear-gradient(#b00a30 0 0) 0 100%/100% 1px no-repeat}
+.cta_field input:-webkit-autofill{-webkit-text-fill-color:var(--ink-900)}
+.cta_note{color:var(--ink-700)}.cta_status{color:#b00a30}
+.section_home-cta :focus-visible,.footer_component :focus-visible{outline-color:var(--ink-900)}
+.cta_spacing{padding-block:5.5rem 4rem}
+/* the light dissolves before the links */
+.footer_component{background:linear-gradient(rgba(239,241,244,0),rgba(239,241,244,.9) 9rem)}
+.footer_spacing{padding-top:0}.footer_spacing>.end_grid{padding-top:3rem;border-top-color:rgba(17,24,39,.14)}
+.footer_brand p,.footer_group a{color:var(--ink-700)}.footer_mail{color:#b00a30}.footer_group a:hover,.footer_mail:hover{color:var(--red-600)}
+.footer_base{border-top-color:rgba(17,24,39,.14);color:var(--ink-700)}.footer_social img{filter:brightness(0)}
+@media (prefers-reduced-transparency:reduce){.cta_form{background:#fff}}
+@media (max-width:991px){.cta_spacing{padding-block:3.5rem 3rem}}
+
+/* ---- identity cover as the CTA: fluted glass window, the form in its centre ---- */
+.end_scene{background:#f1f4fa;--axis:rgba(64,90,130,.3)}
+.cta_spacing{padding-block:8.5rem 0}
+.cta_copy{align-self:stretch;justify-content:space-between;padding-block:1.75rem}
+.cta_copy .end_eyebrow{margin:0}.cta_copy .end_heading{margin-block:auto}
+.cta_copy .cta_text{margin:0}.cta_copy .cta_mail{margin-top:.75rem}
+.cta_light,.cta_form{grid-row:1;grid-column:calc(var(--n) - 4)/-1}
+.cta_light{position:relative;align-self:stretch;height:auto}
+.cta_form{margin:10%;padding:clamp(1.5rem,2.6vw,2.5rem);min-height:clamp(24rem,33vw,30.5rem);align-content:center;gap:1.375rem;grid-template-columns:1fr;border-radius:0;background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.cta_form .button{margin-top:.75rem}
+.cta_axis{position:absolute;background:var(--axis);pointer-events:none}
+.cta_axis.is-top,.cta_axis.is-bottom{left:calc((100vw - 100cqw)/-2);width:100vw;height:1px}.cta_axis.is-top{top:0}.cta_axis.is-bottom{bottom:0}
+.cta_axis.is-left,.cta_axis.is-right{top:-30rem;bottom:0;width:1px}.cta_axis.is-left{left:0}.cta_axis.is-right{right:0}
+.cta_light .cta_axis.is-top,.cta_light .cta_axis.is-bottom{left:auto;right:calc((100cqw - 100vw)/2)}
+.footer_component{background:linear-gradient(rgba(241,244,250,0),rgba(241,244,250,.86) 9rem)}
+.footer_spacing>.end_grid{border-top:0;padding-top:4rem}
+@media (min-width:992px) and (max-width:1199px){.cta_copy{grid-column:1/span 5}.cta_light,.cta_form{grid-column:6/-1}}
+@media (max-width:991px){
+.cta_spacing{padding-block:3.5rem 0}.cta_copy{padding:0}.cta_copy .end_heading{margin-block:1rem 0}.cta_copy .cta_text{margin-top:1.5rem}
+.cta_light{grid-column:1/-1;grid-row:2;height:auto!important;margin:8rem calc((100cqw - 100vw)/2) 0}
+.cta_form{grid-column:1/-1;grid-row:2;margin:calc(8rem + 10vw) calc((100cqw - 100vw)/2 + 10vw) 10vw;padding:clamp(1.25rem,5vw,3rem);min-height:0}
+.cta_light .cta_axis.is-top,.cta_light .cta_axis.is-bottom{right:0}.cta_axis.is-left,.cta_axis.is-right{display:none}}
+@media (max-width:767px){.cta_light{margin-top:6rem}.cta_form{margin-top:calc(6rem + 10vw)}}
+.cta_form{box-sizing:border-box}
+@media (min-width:992px){.cta_form{min-height:30rem}.cta_spacing{padding-top:7.5rem}}

@@ -1,0 +1,69 @@
+/* PioneerIP social templates. Every size is in container units, so one template renders at any scale. */
+.sp{--k:9cqw;--r:.95cqw;--pad:7.4cqw;position:relative;container-type:inline-size;overflow:hidden;background:#f1f4fa;color:#111827;font-family:"DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;isolation:isolate}
+.sp *{box-sizing:border-box;margin:0}
+.sp>.cv,.sp .sp_light>.cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sp.is-sq{aspect-ratio:1}.sp.is-li{aspect-ratio:1200/627}.sp.is-pt{aspect-ratio:1080/1350}.sp.is-st{aspect-ratio:1080/1920}.sp.is-bn{aspect-ratio:1584/396}
+.sp_logo{position:absolute;left:var(--pad);bottom:var(--pad);width:22cqw;height:auto;z-index:2}
+.sp_logo[data-white] path{fill:#fff}
+.sp_tag{position:absolute;left:var(--pad);top:var(--pad);z-index:2;font-weight:600;font-size:2.6cqw;line-height:1.3;letter-spacing:0;color:#b00a30}
+.sp_url{position:absolute;right:var(--pad);bottom:var(--pad);z-index:2;font-weight:500;font-size:2.3cqw;line-height:1;display:flex;align-items:center;gap:1.1cqw}
+.sp_url svg{width:1.9cqw;height:1.9cqw}
+.sp_h{font-weight:600;letter-spacing:-.017em;line-height:1.04}
+.sp_p{font-weight:400;line-height:1.45;color:#2b3444}
+.sp.is-dark{background:#111929;color:#fff}.sp.is-dark .sp_p{color:rgba(238,243,250,.78)}.sp.is-dark .sp_tag{color:#f49db0}
+.sp_card{position:absolute;z-index:2;background:#fff;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--k)),calc(100% - var(--k)) 100%,0 100%);clip-path:shape(from 0 0,line to 100% 0,line to 100% calc(100% - var(--k) - var(--r)),curve to calc(100% - calc(var(--r)*.7071)) calc(100% - var(--k) + calc(var(--r)*.7071)) with 100% calc(100% - var(--k)),line to calc(100% - var(--k) + calc(var(--r)*.7071)) calc(100% - calc(var(--r)*.7071)),curve to calc(100% - var(--k) - var(--r)) 100% with calc(100% - var(--k)) 100%,line to 0 100%,close)}
+.sp.is-dark .sp_card{background:#1b2638}
+.sp_rule{height:1px;background:currentColor;opacity:.16}
+.sp_btn{display:inline-flex;align-items:center;justify-content:center;height:6.6cqw;padding-inline:5.2cqw;border-radius:999px;background:#cb0c36;color:#fff;font-weight:600;font-size:2.9cqw;white-space:nowrap}
+.sp_grid{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,.4) 1px,transparent 1px) 0 0/calc(100%/6) 100%}
+.sp.is-dark .sp_grid{background-image:linear-gradient(90deg,rgba(170,195,235,.14) 1px,transparent 1px)}
+
+/* 1. Quote, 1:1 */
+.sp-quote .sp_card{left:var(--pad);right:var(--pad);top:24cqw;bottom:20cqw;padding:7cqw 7cqw 0}
+.sp-quote .sp_mark{font-weight:600;font-size:12cqw;line-height:.6;color:#cb0c36;display:block;height:6cqw}
+.sp-quote blockquote{font-weight:500;font-size:5.2cqw;line-height:1.2;letter-spacing:-.015em}
+.sp-quote .sp_who{position:absolute;left:7cqw;bottom:7cqw;font-size:2.6cqw;line-height:1.4}
+.sp-quote .sp_who b{display:block;font-weight:600;font-size:3cqw}
+.sp-quote .sp_who span{color:#566074}
+
+/* 2. Insight link, 1200x627 */
+.sp-insight .sp_light{position:absolute;inset:0 0 0 52%;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);clip-path:shape(from var(--k) 0,line to 100% 0,line to 100% 100%,line to 0 100%,line to 0 calc(var(--k) + var(--r)),curve to calc(var(--r)*.7071) calc(var(--k) - calc(var(--r)*.7071)) with 0 var(--k),line to calc(var(--k) - calc(var(--r)*.7071)) calc(var(--r)*.7071),curve to calc(var(--k) + var(--r)) 0 with var(--k) 0,close)}
+.sp-insight{--pad:4.6cqw;--k:7cqw}
+.sp-insight .sp_tag{font-size:1.55cqw}
+.sp-insight .sp_h{position:absolute;left:var(--pad);top:11.5cqw;width:41cqw;font-size:3.9cqw;line-height:1.08;z-index:2}
+.sp-insight .sp_logo{width:13cqw}
+.sp-insight .sp_url{left:var(--pad);right:auto;bottom:auto;top:31.5cqw;font-size:1.5cqw;color:#b00a30;gap:.7cqw}
+.sp-insight .sp_url svg{width:1.2cqw;height:1.2cqw}
+.sp-insight{background:#fff}
+
+/* 3. Case, 4:5 */
+.sp-case .sp_h{position:absolute;left:var(--pad);right:var(--pad);top:21cqw;font-size:8.4cqw;z-index:2}
+.sp-case .sp_p{position:absolute;left:var(--pad);width:56cqw;top:62cqw;font-size:3cqw;z-index:2}
+.sp-case .sp_steps{position:absolute;left:var(--pad);right:var(--pad);bottom:22cqw;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:3cqw;font-size:2.5cqw;line-height:1.35}
+.sp-case .sp_steps b{display:block;font-weight:600;font-size:7.2cqw;line-height:1;letter-spacing:-.02em;margin-bottom:1.6cqw;color:#fff}
+.sp-case .sp_steps div{border-top:1px solid rgba(238,243,250,.3);padding-top:2.4cqw;color:rgba(238,243,250,.78)}
+.sp-case .sp_logo{width:20cqw}
+
+/* 4. Story, 9:16 */
+.sp-story{--pad:8cqw}
+.sp-story .sp_h{position:absolute;left:var(--pad);right:var(--pad);top:24cqw;font-size:10.4cqw;line-height:1;z-index:2}
+.sp-story .sp_p{position:absolute;left:var(--pad);right:16cqw;top:84cqw;font-size:3.9cqw;z-index:2}
+.sp-story .sp_btn{position:absolute;left:var(--pad);bottom:38cqw;z-index:2;height:12cqw;padding-inline:9cqw;font-size:4.2cqw}
+.sp-story .sp_logo{width:30cqw;bottom:16cqw}
+.sp-story .sp_tag{font-size:3.6cqw;top:13cqw}
+
+/* 5. Banner, 1584x396 */
+.sp-banner{--pad:3.4cqw}
+.sp-banner .sp_h{position:absolute;left:38cqw;top:50%;transform:translateY(-50%);width:36cqw;font-size:2.95cqw;line-height:1.08;z-index:2}
+.sp-banner .sp_url{right:var(--pad);bottom:auto;top:50%;transform:translateY(-50%);font-size:1.15cqw;gap:.6cqw}
+.sp-banner .sp_url svg{width:.95cqw;height:.95cqw}
+
+/* 6-7. Carousel, 4:5 */
+.sp-cover .sp_h{position:absolute;left:var(--pad);right:var(--pad);bottom:28cqw;font-size:9.4cqw;line-height:1.02;z-index:2}
+.sp-cover .sp_count,.sp-slide .sp_count{position:absolute;right:var(--pad);top:var(--pad);z-index:2;font-weight:500;font-size:2.6cqw;color:#566074}
+.sp-slide{background:#fff}
+.sp-slide .sp_n{position:absolute;left:var(--pad);top:24cqw;font-weight:600;font-size:3cqw;color:#b00a30;z-index:2}
+.sp-slide .sp_h{position:absolute;left:var(--pad);right:var(--pad);top:31cqw;font-size:8.2cqw;z-index:2}
+.sp-slide .sp_p{position:absolute;left:var(--pad);right:20cqw;top:54cqw;font-size:3.4cqw;z-index:2}
+.sp-slide .sp_light{position:absolute;left:0;right:0;bottom:0;height:34%;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);clip-path:shape(from var(--k) 0,line to 100% 0,line to 100% 100%,line to 0 100%,line to 0 calc(var(--k) + var(--r)),curve to calc(var(--r)*.7071) calc(var(--k) - calc(var(--r)*.7071)) with 0 var(--k),line to calc(var(--k) - calc(var(--r)*.7071)) calc(var(--r)*.7071),curve to calc(var(--k) + var(--r)) 0 with var(--k) 0,close)}
+.sp-slide .sp_logo{z-index:3}

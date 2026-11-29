@@ -1,0 +1,51 @@
+/* Hero, identity "In focus". Loaded after home-hero-atmosphere.css; only the background and the lower boundary change. */
+.home-hero_background{--line:rgba(64,90,130,.26);--notch:3rem;background:#eef2f9}
+.home-hero_optic{position:absolute;inset:0;width:100%;height:100%;display:none}
+[data-optics=on] .home-hero_optic{display:block}
+/* without WebGL the approved atmosphere stays */
+[data-optics=on] .home-hero_atmosphere{display:none}[data-optics=on] .home-hero_grain{opacity:0}
+.home-hero_background-grid i{border-left-color:rgba(255,255,255,.22)}
+.home-hero_background-grid i:last-child{border-right-color:rgba(255,255,255,.22)}
+.home-hero_axis{position:absolute;background:var(--line);opacity:0}
+.home-hero_axis.is-x{left:0;right:0;height:1px}.home-hero_axis.is-y{top:0;bottom:0;width:1px}
+[data-optics=on] .home-hero_axis{opacity:1}
+/* notch on the column lines */
+.section_home-hero.is-focus .home-hero_background{--a:calc(50% - min(16.66667vw,250px));--b:calc(50% + min(16.66667vw,250px));clip-path:polygon(0 0,100% 0,100% calc(100% - var(--notch)),calc(var(--b) + var(--notch)) calc(100% - var(--notch)),var(--b) 100%,var(--a) 100%,calc(var(--a) - var(--notch)) calc(100% - var(--notch)),0 calc(100% - var(--notch)))}
+@media (max-width:767px){.section_home-hero.is-focus .home-hero_background{--notch:1.75rem;--a:25%;--b:75%}}
+/* stacked layout: text runs the full width, so only the line under the navigation stays */
+.is-stacked [data-axis=window],.is-stacked [data-axis=bottom]{display:none}
+/* while the interface steps back it stays on near-white: the light must not tint product data */
+[data-optics=on] .home-hero_product-frame::before{content:"";position:absolute;inset:calc(6*var(--p));border-radius:calc(21*var(--p));background:rgba(252,253,255,.93);pointer-events:none}
+@media (max-width:991px){[data-optics=on] .home-hero_product-frame::before{inset:.5rem;border-radius:.9375rem}}
+
+/* ---- compact application: the empty lower part is gone; rows and rest positions fit the new height ---- */
+@media (min-width:992px){
+.home-hero_product{height:calc(589*var(--p))}
+.home-hero_product-app{height:calc(557*var(--p))}
+.home-hero_result-list .home-hero_match-row:nth-child(1){top:calc(236*var(--p))!important}
+.home-hero_result-list .home-hero_match-row:nth-child(2){top:calc(296*var(--p))!important}
+.home-hero_result-list .home-hero_match-row:nth-child(3){top:calc(356*var(--p))!important}
+.home-hero_result-list .home-hero_match-row:nth-child(4){top:calc(416*var(--p))!important}
+.home-hero_result-list .home-hero_match-row:nth-child(5){top:calc(476*var(--p))!important}
+.home-hero_claim-chart{height:calc(273*var(--p));border-radius:0 0 calc(20*var(--p)) 0}
+.home-hero_chart-row.is-e2{top:calc(290*var(--p))}.home-hero_chart-row.is-e3{top:calc(402*var(--p))}
+.home-hero_claims-text{position:absolute;left:calc(228*var(--p));top:calc(188*var(--p));width:calc(628*var(--p));margin:0;padding:0 calc(16*var(--p));list-style:none;color:var(--ink-700);font-size:calc(16*var(--p));line-height:calc(24*var(--p))}
+.home-hero_claims-text li{padding:calc(43*var(--p)) 0;border-top:1px solid var(--line-200)}.home-hero_claims-text li:first-child{border-top:0}
+}
+@media (max-width:991px){.home-hero_claims-text{display:none}}
+
+/* ---- header: one hairline below it, in the colour of the column lines; no column lines behind it ---- */
+.section_home-hero,.navbar_component{--hairline:rgba(255,255,255,.34)}
+.home-hero_background-grid{top:calc(var(--banner-h) + var(--header-h))}
+.home-hero_background-grid i{border-left-color:var(--hairline)}.home-hero_background-grid i:last-child{border-right-color:var(--hairline)}
+.navbar_component{z-index:50}
+.navbar_bar{border-bottom:1px solid var(--hairline);margin-bottom:-1px;transition:background-color .35s,border-color .35s}
+.navbar_wrapper{transition:height .35s cubic-bezier(.22,1,.36,1)}.navbar_logo-link .navbar_logo{transition:width .35s cubic-bezier(.22,1,.36,1),height .35s cubic-bezier(.22,1,.36,1)}
+.navbar_component.is-stuck{position:fixed;top:calc(-1*var(--banner-h))}
+.is-stuck .navbar_bar{background:rgba(244,247,252,.93);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
+.is-stuck .navbar_wrapper{height:4.25rem}.is-stuck .navbar_logo-link .navbar_logo{width:8.25rem;height:auto}
+@media (max-width:991px){.is-stuck .navbar_wrapper{height:3.5rem}.is-stuck .navbar_logo-link .navbar_logo{width:7rem}}
+@media (max-width:767px){.is-stuck .navbar_wrapper{height:3.125rem}.is-stuck .navbar_logo-link .navbar_logo{width:6.25rem}}
+html{scroll-padding-top:4.25rem}
+@media (prefers-reduced-transparency:reduce){.is-stuck .navbar_bar{background:#eef3fa;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-reduced-motion:reduce){.navbar_bar,.navbar_wrapper,.navbar_logo-link .navbar_logo{transition:none}}

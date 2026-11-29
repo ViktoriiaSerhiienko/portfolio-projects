@@ -1,0 +1,190 @@
+/* Polish pass. Loaded last. */
+
+/* ---- 1. soft corners: the form plate 16px; every section notch rounded 10px where the browser can draw it ---- */
+.cta_form{border-radius:16px}
+@supports (clip-path:shape(from 0 0,line to 1px 1px)){
+.section_home-hero.is-focus .home-hero_background{clip-path:shape(from 0 0, line to 100% 0, line to 100% calc(100% - var(--notch)), line to calc(var(--b) + var(--notch) + 10px) calc(100% - var(--notch)), curve to calc(var(--b) + var(--notch) - 7.07px) calc(100% - var(--notch) + 7.07px) with calc(var(--b) + var(--notch)) calc(100% - var(--notch)), line to calc(var(--b) + 7.07px) calc(100% - 7.07px), curve to calc(var(--b) - 10px) 100% with var(--b) 100%, line to calc(var(--a) + 10px) 100%, curve to calc(var(--a) - 7.07px) calc(100% - 7.07px) with var(--a) 100%, line to calc(var(--a) - var(--notch) + 7.07px) calc(100% - var(--notch) + 7.07px), curve to calc(var(--a) - var(--notch) - 10px) calc(100% - var(--notch)) with calc(var(--a) - var(--notch)) calc(100% - var(--notch)), line to 0 calc(100% - var(--notch)), close)}
+.section_home-outcomes::before,.section_home-audience,.end_scene{clip-path:shape(from 0 var(--notch), line to calc(var(--a) - var(--notch) - 10px) var(--notch), curve to calc(var(--a) - var(--notch) + 7.07px) calc(var(--notch) - 7.07px) with calc(var(--a) - var(--notch)) var(--notch), line to calc(var(--a) - 7.07px) 7.07px, curve to calc(var(--a) + 10px) 0 with var(--a) 0, line to calc(var(--b) - 10px) 0, curve to calc(var(--b) + 7.07px) 7.07px with var(--b) 0, line to calc(var(--b) + var(--notch) - 7.07px) calc(var(--notch) - 7.07px), curve to calc(var(--b) + var(--notch) + 10px) var(--notch) with calc(var(--b) + var(--notch)) var(--notch), line to 100% var(--notch), line to 100% 100%, line to 0 100%, close)}
+.section_home-why{clip-path:shape(from 0 var(--step), line to calc(var(--p) - 10px) var(--step), curve to calc(var(--p) + 7.07px) calc(var(--step) - 7.07px) with var(--p) var(--step), line to calc(var(--p) + var(--step) - 7.07px) 7.07px, curve to calc(var(--p) + var(--step) + 10px) 0 with calc(var(--p) + var(--step)) 0, line to 100% 0, line to 100% calc(100% - var(--step)), line to calc(var(--p) + var(--step) + 10px) calc(100% - var(--step)), curve to calc(var(--p) + var(--step) - 7.07px) calc(100% - var(--step) + 7.07px) with calc(var(--p) + var(--step)) calc(100% - var(--step)), line to calc(var(--p) + 7.07px) calc(100% - 7.07px), curve to calc(var(--p) - 10px) 100% with var(--p) 100%, line to 0 100%, close)}
+}
+
+/* ---- 2. platform solutions: a calm wave instead of a colour flicker ---- */
+.solutions_art .dot,.solutions_art .hit{transform-box:fill-box;transform-origin:50% 50%}
+.solutions_art .hit{transition:fill .5s ease calc(var(--i,0)*110ms)}
+@keyframes solutions-wave{0%,100%{transform:none}50%{transform:scale(1.22)}}
+@media (hover:hover){.solutions_item:hover .dot{animation:solutions-wave .9s cubic-bezier(.45,0,.25,1) calc(var(--i)*55ms)}.solutions_item:hover .hit{animation:none;fill:#e58aa0}}
+.solutions_item:focus-visible .dot{animation:solutions-wave .9s cubic-bezier(.45,0,.25,1) calc(var(--i)*55ms)}.solutions_item:focus-visible .hit{animation:none;fill:#e58aa0}
+@media (prefers-reduced-motion:reduce){.solutions_item .dot{animation:none!important}}
+
+/* ---- 3. case studies: small cards keep their corner arrow; the red card names what it opens ---- */
+.field .case_meta{align-items:center}
+.case_more{display:inline-flex;align-items:center;gap:.625rem;font-size:.9375rem;line-height:1.25rem;font-weight:600;color:#fff;white-space:nowrap}
+.case_more .case_arrow{display:block}
+@media (hover:hover){.field:hover .case_more .text-link_label{background-size:100% 1px}}
+.field:focus-visible .case_more .text-link_label{background-size:100% 1px}
+.case_more .text-link_label{background:linear-gradient(currentColor 0 0) 0 100%/0 1px no-repeat;padding-block:.125rem;transition:background-size .45s cubic-bezier(.22,1,.36,1)}
+
+/* ---- 5. type scale: 13 / 15 / 17 / 20 / 24 / 28 / 34 / 52 and display; the hero and the product screens keep their own ---- */
+.solutions_beta{font-size:.8125rem}
+@media (min-width:768px){
+.case_meta,.footer_brand p,.footer_group h3,.insight_meta,.insight_type span,.figure_label,.figure_foot p,.footer_base,.why_person,.is-onstage .why_proof p,.voice_by,.voice_by span,.voice_by b{font-size:.9375rem}
+.cta_mail,.footer_mail,.footer_brand b,.insight_text,.figure_share>span,.home-outcomes_text,.onstage_text .why_points p,.audience_text,.home-walkthrough_intro,.why_proof strong,.cta_field span{font-size:1.0625rem}
+.figure_foot .text-link{font-size:1.0625rem}
+.figure_statement,.figure_item h3{font-size:1.25rem;line-height:1.625rem}
+.home-walkthrough_heading{font-size:min(3.25rem,4.4cqw)!important}
+}
+/* phones: 13 / 14 / 16 / 17 / 18 / 20 / 24 / 28 / 30 / 40 and display; every section title the same size */
+@media (max-width:767px){
+.case_text,.field_key,.walk-a_kicker,.voice_by,.voice_by span,.voice_by b,.audience_name span{font-size:1rem!important}
+.figure_item h3,.audience_question{font-size:1.25rem!important;line-height:1.625rem!important}
+.insight_title span{font-size:1.5rem!important}
+.home-audience_heading,.home-why_heading,.home-solutions_heading,.three_heading,.home-insights_heading,.faq_intro .end_heading,.home-walkthrough_heading,.home-outcomes_heading,.home-cases_heading{font-size:1.875rem!important;line-height:1.08!important}
+}
+@media (max-width:359px){.home-audience_heading,.home-why_heading,.home-solutions_heading,.three_heading,.home-insights_heading,.faq_intro .end_heading,.home-walkthrough_heading,.home-outcomes_heading,.home-cases_heading{font-size:1.625rem!important}}
+
+/* ---- Business Outcomes: Solutions hangs its tab down into the white instead of the white rising up ---- */
+.section_home-outcomes{margin-top:0;padding-top:0;background:#fff;z-index:1}
+.section_home-outcomes::before{display:none}
+.section_home-solutions{--notch:3rem;--a:calc(50% - min(16.66667vw,250px));--b:calc(50% + min(16.66667vw,250px));position:relative;z-index:2;margin-bottom:calc(-1*var(--notch));clip-path:polygon(0 0,100% 0,100% calc(100% - var(--notch)),calc(var(--b) + var(--notch)) calc(100% - var(--notch)),var(--b) 100%,var(--a) 100%,calc(var(--a) - var(--notch)) calc(100% - var(--notch)),0 calc(100% - var(--notch)))}
+.home-solutions_spacing{padding-bottom:calc(4.25rem + var(--notch))!important}
+.is-figure .home-outcomes_spacing{padding-top:calc(6.5rem + 1rem)}
+
+/* ---- Why PioneerIP: straight edges; Client Perspectives brings the tab into it ---- */
+.section_home-why{margin-top:0;padding-top:0;clip-path:none!important}
+.onstage_photo{top:0}
+.is-field .home-cases_spacing{padding-bottom:clamp(3.5rem,7vw,4.5rem)!important}
+.onstage_photo img{filter:saturate(.684) contrast(1.04) brightness(.94)}
+.section_home-voices{--notch:3rem;--a:calc(50% - min(16.66667vw,250px));--b:calc(50% + min(16.66667vw,250px));position:relative;z-index:2;margin-top:calc(-1*var(--notch));padding-top:var(--notch);clip-path:polygon(0 var(--notch),calc(var(--a) - var(--notch)) var(--notch),var(--a) 0,var(--b) 0,calc(var(--b) + var(--notch)) var(--notch),100% var(--notch),100% 100%,0 100%)}
+@media (max-width:767px){.section_home-solutions,.section_home-voices{--notch:1.75rem;--a:25%;--b:75%}}
+@supports (clip-path:shape(from 0 0,line to 1px 1px)){.section_home-solutions{clip-path:shape(from 0 0, line to 100% 0, line to 100% calc(100% - var(--notch)), line to calc(var(--b) + var(--notch) + 10px) calc(100% - var(--notch)), curve to calc(var(--b) + var(--notch) - 7.07px) calc(100% - var(--notch) + 7.07px) with calc(var(--b) + var(--notch)) calc(100% - var(--notch)), line to calc(var(--b) + 7.07px) calc(100% - 7.07px), curve to calc(var(--b) - 10px) 100% with var(--b) 100%, line to calc(var(--a) + 10px) 100%, curve to calc(var(--a) - 7.07px) calc(100% - 7.07px) with var(--a) 100%, line to calc(var(--a) - var(--notch) + 7.07px) calc(100% - var(--notch) + 7.07px), curve to calc(var(--a) - var(--notch) - 10px) calc(100% - var(--notch)) with calc(var(--a) - var(--notch)) calc(100% - var(--notch)), line to 0 calc(100% - var(--notch)), close)}.section_home-voices{clip-path:shape(from 0 var(--notch), line to calc(var(--a) - var(--notch) - 10px) var(--notch), curve to calc(var(--a) - var(--notch) + 7.07px) calc(var(--notch) - 7.07px) with calc(var(--a) - var(--notch)) var(--notch), line to calc(var(--a) - 7.07px) 7.07px, curve to calc(var(--a) + 10px) 0 with var(--a) 0, line to calc(var(--b) - 10px) 0, curve to calc(var(--b) + 7.07px) 7.07px with var(--b) 0, line to calc(var(--b) + var(--notch) - 7.07px) calc(var(--notch) - 7.07px), curve to calc(var(--b) + var(--notch) + 10px) var(--notch) with calc(var(--b) + var(--notch)) var(--notch), line to 100% var(--notch), line to 100% 100%, line to 0 100%, close)}}
+
+/* ---- one family: DM Sans everywhere, the product screens included ---- */
+.home-hero_product,.ui_window{font-family:"DM Sans",sans-serif;font-optical-sizing:auto}
+
+/* ---- CTA and footer: the hairlines of the Hero, fewer of them ---- */
+.end_scene{--axis:rgba(255,255,255,.34)}
+.cta_axis.is-right{display:none}
+.cta_copy{position:relative}
+.cta_copy::before{content:"";position:absolute;left:-1px;width:1px;top:-7.5rem;bottom:calc(-1*var(--below,0px));background:var(--axis);pointer-events:none}
+.section_home-cta .cta_spacing{position:relative}
+.footer_base{border-top-color:var(--axis)!important}
+.footer_spacing>.end_grid{border-top:1px solid var(--axis)!important}
+@media (max-width:991px){.cta_copy::before{top:-3.5rem}}
+@media (max-width:767px){.cta_copy::before{display:none}}
+.home-hero_claim-connection{width:calc(423*var(--p))}
+/* walkthrough tabs speak like the category labels (Litigation, Prosecution) */
+.walk-a_tab{font-size:1.25rem!important;line-height:1.5rem;font-weight:500!important;letter-spacing:-.018em!important;color:var(--ink-900)!important}
+.walk-a_tab[aria-selected=true]{color:#b00a30!important}
+@media (hover:hover){.walk-a_tab:not([aria-selected=true]):hover{color:#b00a30!important}}
+@media (max-width:991px){.walk-a_tab{font-size:1.125rem!important}}
+@media (max-width:767px){.walk-a_tab{font-size:1rem!important}}
+
+/* Why PioneerIP: straight top, the sheared step back at the bottom, rounded; Client Perspectives tucks under it */
+.section_home-why{clip-path:polygon(0 0,100% 0,100% calc(100% - var(--step)),calc(var(--p) + var(--step)) calc(100% - var(--step)),var(--p) 100%,0 100%)!important;z-index:2}
+@supports (clip-path:shape(from 0 0,line to 1px 1px)){.section_home-why{clip-path:shape(from 0 0, line to 100% 0, line to 100% calc(100% - var(--step)), line to calc(var(--p) + var(--step) + 10px) calc(100% - var(--step)), curve to calc(var(--p) + var(--step) - 7.07px) calc(100% - var(--step) + 7.07px) with calc(var(--p) + var(--step)) calc(100% - var(--step)), line to calc(var(--p) + 7.07px) calc(100% - 7.07px), curve to calc(var(--p) - 10px) 100% with var(--p) 100%, line to 0 100%, close)!important}}
+.section_home-voices{clip-path:none!important;z-index:0;margin-top:calc(-1*var(--step,3.5rem));padding-top:var(--step,3.5rem)}
+@media (max-width:767px){.section_home-voices{margin-top:-2rem;padding-top:2rem}}
+
+/* email links: the same line-draw hover as the secondary text links */
+.cta_mail a,.footer_mail{text-decoration:none;background:linear-gradient(var(--red-600) 0 0) 0 100%/0 1px no-repeat,linear-gradient(currentColor 0 0) 0 100%/100% 1px no-repeat;padding-bottom:.125rem;transition:background-size .45s cubic-bezier(.22,1,.36,1),color .3s}
+.footer_mail{background-size:0 1px,0 1px;align-self:flex-start;display:inline-block!important;min-height:0;margin-top:1rem;padding-block:.75rem .125rem;background-origin:content-box}
+@media (hover:hover){.cta_mail a:hover,.footer_mail:hover{color:#b00a30}.cta_mail a:hover{background-size:100% 1px,100% 1px}.footer_mail:hover{background-size:100% 1px,0 1px}}
+.cta_mail a:focus-visible,.footer_mail:focus-visible{color:#b00a30;background-size:100% 1px,100% 1px}
+@media (prefers-reduced-motion:reduce){.cta_mail a,.footer_mail{transition:none}}
+/* Request a Demo: less air above */
+@media (min-width:992px){.section_home-cta .cta_spacing{padding-top:4.5rem}.cta_copy::before{top:-4.5rem}}
+@media (max-width:991px){.section_home-cta .cta_spacing{padding-top:2.5rem}.cta_copy::before{top:-2.5rem}}
+/* Why: the face stays clear; the photo fades later and carries less tint */
+.onstage_photo::after{background:linear-gradient(rgba(29,54,86,.07) 0 0)}
+@media (min-width:1200px){.onstage_photo{-webkit-mask:linear-gradient(90deg,#000 58%,transparent 96%),linear-gradient(0deg,transparent 12rem,rgba(0,0,0,.35) 18rem,#000 28rem);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#000 58%,transparent 96%),linear-gradient(0deg,transparent 12rem,rgba(0,0,0,.35) 18rem,#000 28rem);mask-composite:intersect}}
+@media (min-width:992px) and (max-width:1199px){.onstage_photo{-webkit-mask:linear-gradient(90deg,#000 58%,transparent 96%),linear-gradient(0deg,transparent 19rem,rgba(0,0,0,.35) 25rem,#000 33rem);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#000 58%,transparent 96%),linear-gradient(0deg,transparent 19rem,rgba(0,0,0,.35) 25rem,#000 33rem);mask-composite:intersect}}
+@media (max-width:991px){.onstage_photo{-webkit-mask:linear-gradient(0deg,transparent 2%,#000 38%);mask:linear-gradient(0deg,transparent 2%,#000 38%)}}
+/* footer credit link: same hover as the email links */
+.footer_base a:not(.footer_social a){text-decoration:none!important;background:linear-gradient(var(--red-600) 0 0) 0 100%/0 1px no-repeat,linear-gradient(currentColor 0 0) 0 100%/100% 1px no-repeat;padding-bottom:.125rem;transition:background-size .45s cubic-bezier(.22,1,.36,1),color .3s}
+@media (hover:hover){.footer_base a:not(.footer_social a):hover{color:#b00a30;background-size:100% 1px,100% 1px}}
+.footer_base a:not(.footer_social a):focus-visible{color:#b00a30;background-size:100% 1px,100% 1px}
+/* Request a Demo: the copy starts at the top of the white form and ends on its bottom edge */
+@media (min-width:1200px){.section_home-cta .cta_copy{padding-block:calc(50cqw/var(--n))!important}}
+@media (min-width:992px) and (max-width:1199px){.section_home-cta .cta_copy{padding-block:calc(70cqw/12)!important}}
+/* Insights: the railway image sits over the column lines, the text stays on top of both */
+.section_home-insights{isolation:isolate}
+.home-insights_lines{z-index:0}
+.section_home-insights .essay_image{z-index:1}
+.section_home-insights>.padding-global{position:relative;z-index:2}
+
+/* ===== refinement pass ===== */
+/* Trusted by: one optical weight and a readable grey; heavy marks smaller, hairline marks larger and darker */
+.home-logos_item img{opacity:.74}
+.home-logos_item:has(img[alt=Magna]){width:110px!important}.home-logos_item:has(img[alt=Honeywell]){width:118px!important}
+.home-logos_item:has(img[alt=IBM]){width:72px!important}.home-logos_item:has(img[alt=Visa]){width:76px!important}
+.home-logos_item:has(img[alt=Roche]){width:76px!important}.home-logos_item:has(img[alt=eBay]){width:84px!important}
+.home-logos_item:has(img[alt="Rimon Law"]){width:128px!important}.home-logos_item:has(img[alt="Rimon Law"]) img{opacity:.92}
+.home-logos_item:has(img[alt=Qorvo]) img,.home-logos_item:has(img[alt="Blueshift IP"]) img{opacity:.86}
+.home-logos_item:has(img[alt="Beusse Sanks"]){width:156px!important}.home-logos_item:has(img[alt="Beusse Sanks"]) img{opacity:1}
+.home-logos_item:has(img[alt="AT&T"]){width:92px!important}
+
+/* Walkthrough: a calm cool surface on the column grid, one rounded 45 degree cut; nothing over the interface */
+.walk-a_stage{background:#edf1f7 linear-gradient(90deg,rgba(255,255,255,.95) 1px,transparent 1px) 0 0/calc(100%/var(--n)) 100%;border-radius:16px}
+@supports (clip-path:shape(from 0 0,line to 1px 1px)){.walk-a_stage{border-radius:0;clip-path:shape(from 16px 0, line to calc(100% - 3rem - 10px) 0, curve to calc(100% - 3rem + 7.07px) 7.07px with calc(100% - 3rem) 0, line to calc(100% - 7.07px) calc(3rem - 7.07px), curve to 100% calc(3rem + 10px) with 100% 3rem, line to 100% calc(100% - 16px), curve to calc(100% - 16px) 100% with 100% 100%, line to 16px 100%, curve to 0 calc(100% - 16px) with 0 100%, line to 0 16px, curve to 16px 0 with 0 0, close)}}
+@media (max-width:599px){.walk-a_stage{background-size:25% 100%}}
+
+/* Case Studies: one rule for every chart. One dot = one product. Pale = found, outline = ranked highest, filled = outcome */
+.case_dots .s{fill:none;stroke:var(--red-600);stroke-width:1.75}
+.case_key{display:flex;flex-wrap:wrap;gap:.25rem 1rem;margin:.75rem 0 0;font-size:.9375rem;line-height:1.375rem;color:var(--ink-700)}
+.case_key span{display:flex;align-items:center;gap:.5rem}.case_key i{width:.75rem;height:.75rem;border-radius:50%}
+.case_key .is-all{background:#c3cfe1}.case_key .is-ranked{box-shadow:inset 0 0 0 1.5px var(--red-600)}.case_key .is-signed{background:var(--red-600)}
+@media (hover:hover){.case:hover .case_dots{fill:#e6ebf3}}
+
+/* Why: quieter light, a darker floor under the awards so they read */
+.is-onstage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;z-index:0;pointer-events:none;background:linear-gradient(rgba(17,28,48,0),rgba(17,28,48,.62) 62%)}
+.is-onstage .why_proof p{color:#dbe3ef!important}.is-onstage .why_proof strong{color:#fff!important}.is-onstage .why_note{color:#c9d3e3!important}
+.is-onstage{--line:rgba(255,255,255,.3)}
+
+/* Client Perspectives: an editorial quote — red opening mark, larger text, a ruled byline */
+.three_item figure{position:relative;padding-top:1.75rem;border-top:1px solid #d9e0ea}
+.three_item figure::before{content:"";position:absolute;left:0;top:-1px;width:2.5rem;height:2px;background:var(--red-600)}
+.section_home-voices blockquote .q{display:block;height:2.25rem;margin:0 0 .5rem -.04em;font-size:4.5rem;line-height:1;font-weight:500;color:var(--red-600)}
+.section_home-voices .three blockquote p{font-size:1.1875rem!important;line-height:1.55!important;color:var(--ink-900)!important;letter-spacing:-.006em}
+.three_item .voice_by{padding-top:1.25rem;border-top:1px solid #e6ebf2}
+@media (max-width:767px){.section_home-voices .three blockquote p{font-size:1.0625rem!important}.section_home-voices blockquote .q{font-size:3.5rem;height:1.75rem}}
+
+/* CTA: no glass strips; grid hairlines with three diamond nodes, one of them red */
+.cta_node{position:absolute;width:9px;height:9px;margin:-4px 0 0 -4px;background:#9db0cc;transform:rotate(45deg);z-index:1;pointer-events:none}
+.cta_node.is-red{background:var(--red-600)}
+.cta_light .cta_node.is-top{left:0;top:0}.cta_light .cta_node.is-bottom{left:0;top:100%}
+.cta_copy::after{content:"";position:absolute;left:-1px;top:0;width:9px;height:9px;margin:-4px 0 0 -4px;background:#9db0cc;transform:rotate(45deg)}
+@media (max-width:991px){.cta_node,.cta_copy::after{display:none}}
+.cta_form{box-shadow:0 1px 2px rgba(27,43,75,.05),0 18px 40px -28px rgba(27,43,75,.25)}
+
+/* Footer: the atmosphere settles into a clean blue-grey; clear hierarchy, one quiet divider */
+.footer_component{background:linear-gradient(rgba(238,241,246,0),#eef1f6 11rem)!important}
+.footer_spacing>.end_grid{border-top:0!important;padding-top:3.5rem}
+.footer_group h3{margin-bottom:1rem;font-size:.8125rem!important;line-height:1.25rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-900)}
+.footer_group a{font-size:.9375rem!important;color:var(--ink-700)}
+.footer_brand b{font-size:1.0625rem!important;font-weight:600;color:var(--ink-900)}
+.footer_brand p{font-size:.875rem!important;line-height:1.55;color:var(--ink-600)}
+.footer_base{margin-top:4rem;border-top:1px solid rgba(17,24,39,.1)!important;font-size:.875rem!important;color:var(--ink-600)}
+.footer_base>span{font-size:.875rem!important}
+.cta_node,.cta_copy::after{display:none!important}
+
+/* ---- one vertical rhythm: the same space above and below every block's content (96 px desktop, 72 px phone) ---- */
+:root{--sy:clamp(4.5rem,8vw,6rem)}
+.home-walkthrough_spacing,.home-solutions_spacing,.is-figure .home-outcomes_spacing,.is-stage .home-audience_spacing,.is-field .home-cases_spacing,.is-onstage .home-why_spacing,.is-three .home-voices_spacing,.is-essay .home-insights_spacing,.faq_spacing{padding-block:var(--sy)!important}
+/* tabs that hang below a block take their own room */
+.home-solutions_spacing{padding-bottom:calc(var(--sy) + var(--notch,3rem))!important}
+.faq_spacing{padding-bottom:calc(var(--sy) + 3rem)!important}
+@media (max-width:991px){.is-onstage .home-why_spacing{padding-top:calc(min(66vw,34rem) + 2rem)!important}}
+@media (max-width:767px){.faq_spacing{padding-bottom:calc(var(--sy) + 1.75rem)!important}}
+@media (max-width:599px){.is-onstage .home-why_spacing{padding-top:calc(92vw + 1.5rem)!important}}
+.is-field .home-cases_body{height:auto!important;min-height:32.5rem}
+/* Case Studies: the red card joins the family, 12px corners and one rounded 45 degree cut */
+.field{border-radius:12px}
+@supports (clip-path:shape(from 0 0,line to 1px 1px)){.field{border-radius:0;clip-path:shape(from 12px 0, line to calc(100% - 3.5rem - 10px) 0, curve to calc(100% - 3.5rem + 7.07px) 7.07px with calc(100% - 3.5rem) 0, line to calc(100% - 7.07px) calc(3.5rem - 7.07px), curve to 100% calc(3.5rem + 10px) with 100% 3.5rem, line to 100% calc(100% - 12px), curve to calc(100% - 12px) 100% with 100% 100%, line to 12px 100%, curve to 0 calc(100% - 12px) with 0 100%, line to 0 12px, curve to 12px 0 with 0 0, close)}}
+.field .case_meta{padding-right:2.25rem}
+@media (max-width:599px){.field{clip-path:polygon(0 0,calc(100% - 2.5rem) 0,100% 2.5rem,100% 100%,0 100%)!important;border-radius:0}.field .case_meta{padding-right:1.5rem}}
+/* one arrow size everywhere (18px); the lead insight's arrow sits at the column edge like the others */
+.wg .audience_name .audience_arrow,.wg .audience_name .audience_arrow svg{width:18px!important;height:18px!important}
+.essay_lead .insight_type{justify-content:space-between!important}
+@media (min-width:1200px){.essay_lead{max-width:none;width:calc(100cqw*(var(--n) - 6)/var(--n) - 2rem)}}
+@media (min-width:992px) and (max-width:1199px){.essay_lead{max-width:none;width:calc(100cqw*(var(--n) - 6)/var(--n) - 1.5rem)}}
+@media (max-width:991px){.essay_lead{max-width:none}.essay_lead .insight_title,.essay_lead .insight_text,.essay_lead .insight_meta{max-width:36rem}}

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PioneerIP · Homepage Hero · Signal in Light</title>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap">
+<link rel="stylesheet" href="hero.css?v=100">
+</head>
+<body>
+<div class="page-wrapper">
+<main class="main-wrapper">
+<section data-cta="b" class="section_hero is-s1 is-s2 is-s3 is-s4 is-s5 is-typed is-patent is-scored is-selected" data-hero aria-labelledby="hero-title">
+
+  <!-- Background: Depth + one Dawn light source (bottom-right) + Clearing Field + grain -->
+  <div class="hero_bg" aria-hidden="true">
+    <div class="hero_light"></div>
+    <canvas class="hero_field" data-field></canvas>
+    <div class="hero_grain"></div>
+  </div>
+
+  <header class="hero_nav">
+    <div class="padding-global"><div class="container-large"><div class="hero_nav-wrapper">
+      <a href="#" class="hero_nav-logo" aria-label="PioneerIP home"><img src="assets/pioneerip-logo-white.svg" alt="" width="138" height="36"></a>
+      <nav class="hero_nav-menu" id="hero-menu" aria-label="Main">
+        <a class="hero_nav-link" href="#">Solutions</a>
+        <a class="hero_nav-link" href="#">Platform</a>
+        <a class="hero_nav-link" href="#">Customers</a>
+        <a class="hero_nav-link" href="#">Insights</a>
+      </nav>
+      <div class="nav_cta">
+        <!-- TODO(client): confirm the "Log in" URL (likely the app sign-in, e.g. app.pioneerip.com) — placeholder until confirmed -->
+        <a href="#login" class="button is-ghost is-login">Log in</a>
+        <a href="#" class="button is-primary is-nav-cta">Book a Demo</a>
+      </div>
+      <button class="hero_nav-burger" type="button" aria-label="Open menu" aria-expanded="false" data-burger><svg width="18" height="10" viewBox="0 0 18 10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M1 1h16M1 9h16"/></svg></button>
+    </div></div></div>
+  </header>
+
+  <div class="padding-global"><div class="container-large"><div class="hero_component">
+
+    <div class="hero_intro" data-intro>
+      <h1 class="hero_title" id="hero-title">Find the Patent<br class="br-m"> Profits<br class="hero_br"> That<br class="br-m"> Everyone Else<br class="br-m"> Is&nbsp;<em class="hero_italic">Missing.</em></h1>
+      <div class="hero_aside">
+        <p class="hero_description">Discover products that may use your patented technology, identify supporting evidence, and uncover new licensing opportunities.</p>
+        <div class="hero_actions">
+          <a href="#" class="button is-primary is-cta" data-hero-cta>Request a Demo</a>
+              <button class="text-link" type="button" data-replay>
+            <span>See how it works</span>
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M2.5 11.5 11.2 2.8M4.6 2.8h6.6v6.6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero_demo" id="how-it-works">
+
+      <!-- Walkthrough rail -->
+      <div class="walk" role="group" aria-label="Product walkthrough">
+        <ol class="walk_list">
+          <li><button class="walk_step" type="button" data-go="1"><span class="walk_node"><i></i></span><span class="walk_no">01</span><span class="walk_name">Patent</span></button></li>
+          <li><button class="walk_step" type="button" data-go="2"><span class="walk_node"><i></i></span><span class="walk_no">02</span><span class="walk_name">Product discovery</span></button></li>
+          <li><button class="walk_step" type="button" data-go="3"><span class="walk_node"><i></i></span><span class="walk_no">03</span><span class="walk_name">Claim analysis</span></button></li>
+          <li><button class="walk_step" type="button" data-go="4"><span class="walk_node"><i></i></span><span class="walk_no">04</span><span class="walk_name">Reasoning</span></button></li>
+          <li><button class="walk_step" type="button" data-go="5"><span class="walk_node"><i></i></span><span class="walk_no">05</span><span class="walk_name">Evidence</span></button></li>
+        </ol>
+        <div class="walk_progress" aria-hidden="true"><i data-progress></i></div>
+        <div class="walk_copy" aria-live="polite">
+          <p class="walk_benefit" data-benefit>Put your patent to work.</p>
+          <p class="walk_detail" data-detail>Start from one patent. Its independent claims are read element by element.</p>
+        </div>
+        <div class="walk_controls">
+          <button class="walk_toggle" type="button" data-toggle aria-label="Pause the looping product demonstration">
+            <svg class="is-pause" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M4 2.5v7M8 2.5v7"/></svg>
+            <svg class="is-play" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3.5 2.2v7.6L9.6 6 3.5 2.2Z"/></svg>
+            <svg class="is-replay" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.3 6a3.7 3.7 0 1 0 1.1-2.6M2.6 1.6v2.1h2.1"/></svg>
+            <span data-toggle-label>Pause loop</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Product: the real Infringement Search interface (light mode, never decorated) -->
+      <figure class="stage" data-stage>
+        <div class="stage_scale" data-scale>
+          <div class="stage_frame" aria-hidden="true"></div>
+          <div class="app" aria-hidden="true">
+            <aside class="app_side">
+              <img class="app_logo" src="assets/pioneerip-logo.svg" alt="" width="112" height="30">
+              <p class="app_side-label">Products</p>
+              <ul class="app_nav">
+                <li class="app_nav-item is-active"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.8" cy="7.8" r="4.8"/><path d="m11.4 11.4 3.6 3.6"/></svg>Infringement Search</li>
+                <li class="app_nav-item"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 2.2 5.6 2.1v4.2c0 3.4-2.6 5.6-5.6 6.4-3-.8-5.6-3-5.6-6.4V4.3L9 2.2Z"/></svg>Validity Search<span class="beta">Beta</span></li>
+                <li class="app_nav-item"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="6.4"/><circle cx="9" cy="9" r="3.4"/></svg>Claim Optimizer</li>
+                <li class="app_nav-item"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 15.2H4V2.8h5.6L13 6.2v2.2M9.6 2.8v3.4H13M10 15.2l.4-2.1 3.9-3.9 1.7 1.7-3.9 3.9-2.1.4Z"/></svg>Patentability Search<span class="beta">Beta</span></li>
+                <li class="app_nav-item"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 14V4.2h4.3l1.6 1.9h7.1V14H2.5Z"/></svg>Portfolio Analysis</li>
+              </ul>
+            </aside>
+
+            <div class="app_main">
+              <div class="app_head">
+                <p class="app_title">Patent Products</p>
+                <span class="mode">Infringement Search</span>
+                <span class="status"><i class="status_spin"></i><span class="is-proc">processing</span><span class="is-done">completed</span></span>
+                <span class="legend"><span class="is-zero"><i class="is-red"></i>0 &ge;75%</span><span><i class="is-orange"></i>21 40–75%</span><span><i class="is-grey"></i>11 &lt;40%</span></span>
+                <span class="copilot"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M6 1.2 7 4.6l3.4 1-3.4 1L6 10 5 6.6l-3.4-1L5 4.6 6 1.2Z"/></svg>AI Copilot</span>
+              </div>
+
+              <div class="patent">
+                <div class="patent_row">
+                  <span class="granted">ACTIVE</span>
+                  <span class="patent_no">US9668750B2</span>
+                  <span class="patent_title">Bone material removal devices</span>
+                </div>
+                <p class="patent_meta"><span>Current Assignee: <b>TAG Medical Devices ACAL</b></span><span>Publication Date: <b>Jun 6, 2017</b></span><span>Priority Date: <b>Apr 24, 2013</b></span><span>Patent Family <b>#50829232</b> <span class="fam">EP</span><span class="fam">CN</span><span class="fam">BR</span><span class="fam">WO</span><span class="fam">JP</span><span class="fam">US</span></span><span class="patent_ind">Independent Claims <i>1</i><i>13</i></span></p>
+              </div>
+
+              <div class="app_cols">
+                <div class="app_col is-matches">
+                  <div class="claims">
+                    <p class="app_label"><span>Independent claims</span><span>exact parsed text</span></p>
+                    <div class="claim is-on"><p class="claim_head"><b>Claim 1.</b><span class="ind">INDEPENDENT</span></p><p class="claim_text">1. A bone material removal device comprising: a drill bit comprising an elongated shaft having a longitudinal axis said shaft comprising one or more flutes; at least one bone material removal element for widening a bore in a bone, said element coupled to said shaft…</p></div>
+                    <div class="claim"><p class="claim_head"><b>Claim 13.</b><span class="ind">INDEPENDENT</span></p><p class="claim_text">13. A bone material removal device comprising: an elongated cannulated shaft having a longitudinal axis; at least one bone material removal element for widening a bore in a bone, said element coupled to said shaft having a recess; said element movable from a…</p></div>
+                  </div>
+                  <div class="matches">
+                    <p class="app_label"><span>Potential matches</span><span class="app_count"><b data-count="32">0</b> products · claim 1 / 13</span></p>
+                    <ul class="rows">
+                      <li class="row is-top"><span class="score is-orange" data-n="60">0%</span><span class="row_main"><span class="row_line"><b class="row_name">SwitchCut Reaming System</b><span class="badge-new">NEW</span></span><span class="mf"><svg class="bld" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M2.5 10.5v-8h5v8M7.5 5.5h2v5M1.5 10.5h9M4 4.5h1.5M4 6.5h1.5M4 8.5h1.5"/></svg>Zimmer Biomet<svg class="ext" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M2.5 7.5 7.5 2.5M3.8 2.5h3.7v3.7"/></svg></span></span><span class="row_claims"><span class="score is-xs is-orange">60%</span><span class="score is-xs is-orange">60%</span></span><svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="m3 4.5 3 3 3-3"/></svg></li>
+                      <li class="row"><span class="score is-orange" data-n="60">0%</span><span class="row_main"><span class="row_line"><b class="row_name">Avascular Necrosis/OCD Expand…</b></span><span class="mf"><svg class="bld" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M2.5 10.5v-8h5v8M7.5 5.5h2v5M1.5 10.5h9M4 4.5h1.5M4 6.5h1.5M4 8.5h1.5"/></svg>Arthrex<svg class="ext" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M2.5 7.5 7.5 2.5M3.8 2.5h3.7v3.7"/></svg></span></span><span class="row_claims"><span class="score is-xs is-orange">60%</span><span class="score is-xs is-orange">50%</span></span><svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="m3 4.5 3 3 3-3"/></svg></li>
+                      <li class="row"><span class="score is-orange" data-n="60">0%</span><span class="row_main"><span class="row_line"><b class="row_name">FlipCutter III Drill</b></span><span class="mf"><svg class="bld" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M2.5 10.5v-8h5v8M7.5 5.5h2v5M1.5 10.5h9M4 4.5h1.5M4 6.5h1.5M4 8.5h1.5"/></svg>Arthrex<svg class="ext" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M2.5 7.5 7.5 2.5M3.8 2.5h3.7v3.7"/></svg></span></span><span class="row_claims"><span class="score is-xs is-orange">60%</span><span class="score is-xs is-orange">50%</span></span><svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="m3 4.5 3 3 3-3"/></svg></li>
+                      <li class="row"><span class="score is-orange" data-n="60">0%</span><span class="row_main"><span class="row_line"><b class="row_name">Flexible Monobloc Reamers</b><span class="badge-new">NEW</span></span><span class="mf"><svg class="bld" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M2.5 10.5v-8h5v8M7.5 5.5h2v5M1.5 10.5h9M4 4.5h1.5M4 6.5h1.5M4 8.5h1.5"/></svg>DePuy Synthes<svg class="ext" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M2.5 7.5 7.5 2.5M3.8 2.5h3.7v3.7"/></svg></span></span><span class="row_claims"><span class="score is-xs is-orange">60%</span><span class="score is-xs is-orange">40%</span></span><svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="m3 4.5 3 3 3-3"/></svg></li>
+                      <li class="row"><span class="score is-orange" data-n="60">0%</span><span class="row_main"><span class="row_line"><b class="row_name">Sentinel Cannulated Drill Bit</b></span><span class="mf"><svg class="bld" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M2.5 10.5v-8h5v8M7.5 5.5h2v5M1.5 10.5h9M4 4.5h1.5M4 6.5h1.5M4 8.5h1.5"/></svg>CONMED<svg class="ext" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M2.5 7.5 7.5 2.5M3.8 2.5h3.7v3.7"/></svg></span></span><span class="row_claims"><span class="score is-xs is-orange">60%</span><span class="score is-xs is-orange">60%</span></span><svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="m3 4.5 3 3 3-3"/></svg></li>
+                      <li class="row"><span class="score is-orange" data-n="50">0%</span><span class="row_main"><span class="row_line"><b class="row_name">Reamers</b><span class="badge-new">NEW</span></span><span class="mf"><svg class="bld" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M2.5 10.5v-8h5v8M7.5 5.5h2v5M1.5 10.5h9M4 4.5h1.5M4 6.5h1.5M4 8.5h1.5"/></svg>Arthrex<svg class="ext" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M2.5 7.5 7.5 2.5M3.8 2.5h3.7v3.7"/></svg></span></span><span class="row_claims"><span class="score is-xs is-orange">40%</span><span class="score is-xs is-orange">50%</span></span><svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="m3 4.5 3 3 3-3"/></svg></li>
+                    </ul>
+                  </div>
+                  <span class="link" aria-hidden="true"></span>
+                </div>
+
+                <div class="app_col is-chart">
+                  <div class="chart_head">
+                    <p class="chart_kicker"><span class="is-parsed">Claim 1 · parsed from US9668750B2</span><span class="is-product"><span class="kick_prod"><b>SwitchCut Reaming System</b><span class="kick_sep"> · </span><span class="nw">Zimmer Biomet</span></span></span></p>
+                    <div class="chart_meta">
+                      <span class="seg"><span class="seg_i is-on">Claim 1 <i>60%</i></span><span class="seg_i">Claim 13 <i>60%</i></span></span>
+                      <span class="chart_score">Claim score 60% avg · 50% weakest element</span>
+                    </div>
+                  </div>
+                  <div class="hint">
+                    <span class="h1">An independent claim defines what the patent protects. It is split into elements e1–e5, each checked on its own.</span>
+                    <span class="h3">Match shows how strongly public product information supports each element: H high, M medium.</span>
+                  </div>
+                  <div class="chart_body">
+                    <ol class="cmap">
+                      <li class="cmap_row"><span class="cmap_i">e1</span><span class="cmap_t">1. A bone material removal device comprising:</span><span class="match is-h">H</span></li>
+                      <li class="cmap_row"><span class="cmap_i">e2</span><span class="cmap_t">a drill bit comprising an elongated shaft having a longitudinal axis said shaft comprising one or more flutes;</span><span class="match is-m">M</span></li>
+                      <li class="cmap_row is-focus"><span class="cmap_i">e3</span><span class="cmap_t">at least one bone material removal element for widening a bore in a bone, said element coupled to said shaft having a recess;</span><span class="match is-m">M</span></li>
+                      <li class="cmap_row"><span class="cmap_i">e4</span><span class="cmap_t">said element movable from a closed position, in which said element is partially received within the recess of said shaft, to an open position in which said element extends radially away from said shaft by movement of said element about a longitudinal axis of said shaft, generally in a plane perpendicular to said longitudinal axis of said shaft; and</span><span class="match is-m">M</span></li>
+                      <li class="cmap_row"><span class="cmap_i">e5</span><span class="cmap_t">wherein a portion of said shaft adjoining both longitudinal sides of said element defines a generally cylindrical volume of rotation, and at least a portion of said bone removal element extends radially beyond said volume of rotation when said element is in said closed position.</span><span class="match is-m">M</span></li>
+                    </ol>
+                    <div class="focus">
+                      <p class="focus_quote"><span class="focus_i">e3</span><span class="focus_q">at least one bone material removal element for widening a bore in a bone, said element coupled to said shaft having a recess;</span></p>
+                      <p class="focus_label">Reasoning</p>
+                      <p class="focus_reason"><span class="is-sup">SwitchCut documentation describes a reamer with a blade that deploys to cut bone, supporting a bone-material-removal element used to enlarge a tunnel.</span> <span class="is-unv">The available product information does not establish that the blade is coupled to a shaft having a recess, so that structural aspect remains unverified.</span> <span class="tag-unv">Unverified</span></p>
+                      <div class="evidence">
+                        <p class="focus_label">Evidence · public source</p>
+                        <div class="ev_cards is-single">
+                          <span class="ev_card is-on" title="https://www.zimmerbiomet.eu/en/products/switchcut-reaming-system-for-outside-in-approach"><span class="ev_ref"><span>zimmerbiomet.eu</span><span class="ev_cite">Cited for e1–e5</span></span><svg class="ev_glyph" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c1.8 1.7 2.6 3.7 2.6 6S9.8 12.3 8 14M8 2C6.2 3.7 5.4 5.7 5.4 8s.8 4.3 2.6 6"/></svg><span class="ev_url">SwitchCut Reaming System for Outside-In Approach</span><svg class="ev_arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></span>
+                        </div>
+                        <p class="sources_note">A potential match for expert review, not a legal conclusion.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <svg class="stage_thread" aria-hidden="true"><path data-thread/></svg>
+          <span class="stage_point is-focus" data-point="focus" aria-hidden="true"></span>
+          <span class="stage_point is-src" data-point="src" aria-hidden="true"></span>
+        </div>
+        <figcaption class="visually-hidden">Demonstration of PioneerIP Infringement Search for patent US9668750B2, Bone material removal devices (TAG Medical Devices ACAL): its independent claims 1 and 13 are parsed, 32 potential product matches are scored (none at 75% or above), the top match, SwitchCut Reaming System by Zimmer Biomet, is selected and its claim 1 elements are listed, followed by the element reasoning and its sources. Scores indicate potential matches for expert review, not legal conclusions.</figcaption>
+      </figure>
+    </div>
+
+  </div></div></div>
+</section>
+  <!-- Prototype only: scroll room so the sticky header swap ("Log in" → "Request a Demo") can be seen. Next homepage sections go here. -->
+  <div class="proto-scroll-room" aria-hidden="true"></div>
+</main>
+</div>
+<script src="hero.js?v=46"></script>
+</body>
+</html>
